@@ -26,43 +26,43 @@ if _multiprocess_dir:
 
 
 HTTP_REQUESTS = Counter(
-    "quantdinger_http_requests_total",
+    "quanttrade_http_requests_total",
     "HTTP requests processed by the API.",
     ("method", "route", "status"),
 )
 HTTP_DURATION = Histogram(
-    "quantdinger_http_request_duration_seconds",
+    "quanttrade_http_request_duration_seconds",
     "HTTP request duration in seconds.",
     ("method", "route"),
     buckets=(0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60),
 )
 HTTP_IN_PROGRESS = Gauge(
-    "quantdinger_http_requests_in_progress",
+    "quanttrade_http_requests_in_progress",
     "HTTP requests currently being processed.",
     ("method",),
     multiprocess_mode="livesum",
 )
 WORKER_HEALTHY = Gauge(
-    "quantdinger_workers_healthy",
+    "quanttrade_workers_healthy",
     "Workers with a fresh heartbeat.",
     ("role",),
     multiprocess_mode="max",
 )
 WORKER_STALE = Gauge(
-    "quantdinger_workers_stale",
+    "quanttrade_workers_stale",
     "Workers whose heartbeat is stale.",
     ("role",),
     multiprocess_mode="max",
 )
 STRATEGY_COMMANDS = Gauge(
-    "quantdinger_strategy_commands",
+    "quanttrade_strategy_commands",
     "Durable strategy commands by status.",
     ("status",),
     multiprocess_mode="max",
 )
 BUILD_INFO = Gauge(
-    "quantdinger_build_info",
-    "QuantDinger build and process information.",
+    "quanttrade_build_info",
+    "QuantTrade build and process information.",
     ("version", "role"),
     multiprocess_mode="max",
 )

@@ -1,12 +1,12 @@
 <div align="center">
-  <a href="https://github.com/OpenByteInc/QuantDinger">
-    <img src="screenshots/logo.jpg" alt="QuantDinger 标志" width="180" height="180">
+  <a href="https://github.com/OpenByteInc/QuantTrade">
+    <img src="screenshots/logo.jpg" alt="QuantTrade 标志" width="180" height="180">
   </a>
 
-  <h1>QuantDinger</h1>
+  <h1>QuantTrade</h1>
   <p><strong>开源AI自动化交易系统</strong></p>
   <p>将交易想法转化为 Python 策略、回测、模拟盘、实盘执行和监控——全部运行在一套可自托管系统中。</p>
-  <p><strong>QuantDinger 是 Open Byte Inc 的产品。</strong></p>
+  <p><strong>QuantTrade 是 Open Byte Inc 的产品。</strong></p>
   <p><em>AI 研究 → 策略代码 → 回测 → 模拟盘/实盘执行 → 监控</em></p>
 
   <p>
@@ -20,20 +20,20 @@
   </p>
 
   <p>
-    <a href="https://ai.quantdinger.com"><strong>在线应用</strong></a>
+    <a href="https://ai.quanttrade.com"><strong>在线应用</strong></a>
     ·
-    <a href="https://www.quantdinger.com"><strong>官方网站</strong></a>
+    <a href="https://www.quanttrade.com"><strong>官方网站</strong></a>
     ·
     <a href="https://www.youtube.com/watch?v=tNAZ9uMiUUw"><strong>视频演示</strong></a>
     ·
-    <a href="mailto:support@quantdinger.com"><strong>官方支持邮箱</strong></a>
+    <a href="mailto:support@quanttrade.com"><strong>官方支持邮箱</strong></a>
   </p>
 
   <p>
-    <a href="https://t.me/quantdinger"><img src="https://img.shields.io/badge/Telegram-加入群组-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
+    <a href="https://t.me/quanttrade"><img src="https://img.shields.io/badge/Telegram-加入群组-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
     <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-服务器-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord"></a>
-    <a href="https://youtube.com/@quantdinger"><img src="https://img.shields.io/badge/YouTube-%40quantdinger-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
-    <a href="https://x.com/QuantDinger_EN"><img src="badges/x-quantdinger.svg" alt="X @QuantDinger_EN"></a>
+    <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-%40quanttrade-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
+    <a href="https://x.com/QuantTrade_EN"><img src="badges/x-quanttrade.svg" alt="X @QuantTrade_EN"></a>
   </p>
 
   <p>
@@ -42,17 +42,17 @@
     <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 18">
     <img src="https://img.shields.io/badge/Redis-8-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis 8">
     <img src="badges/docker-compose.svg" alt="Docker Compose">
-    <a href="https://github.com/OpenByteInc/QuantDinger/releases/latest"><img src="badges/latest-release.svg" alt="最新版本"></a>
+    <a href="https://github.com/OpenByteInc/QuantTrade/releases/latest"><img src="badges/latest-release.svg" alt="最新版本"></a>
   </p>
 </div>
 
-> QuantDinger 在明确启用实盘交易后可以提交真实订单。请先使用模拟盘，
+> QuantTrade 在明确启用实盘交易后可以提交真实订单。请先使用模拟盘，
 > 为交易 API 设置最小权限，并自行确认所在地区的风险和合规要求。
 > 本项目不提供投资建议。
 
-## QuantDinger 是什么
+## QuantTrade 是什么
 
-QuantDinger 是一套面向独立交易者、Python 策略开发者和小型团队的
+QuantTrade 是一套面向独立交易者、Python 策略开发者和小型团队的
 **开源AI自动化交易系统**。它采用本地优先、可自托管的方式，让行情数据、策略代码、
 交易凭据和部署环境始终由使用者自己掌控。
 
@@ -86,7 +86,7 @@ v5 后端按照清晰的进程职责和运维边界重新组织：
 ## 系统架构
 
 <p align="center">
-  <img src="screenshots/architecture-v5.png" alt="QuantDinger v5 架构图，包含客户端、Agent Gateway、量化核心、独立 Worker、基础设施、可观测性和闭环交易流程" width="100%">
+  <img src="screenshots/architecture-v5.png" alt="QuantTrade v5 架构图，包含客户端、Agent Gateway、量化核心、独立 Worker、基础设施、可观测性和闭环交易流程" width="100%">
 </p>
 
 <p align="center"><sub>可编辑源文件：<a href="screenshots/architecture-v5.svg">architecture-v5.svg</a>。</sub></p>
@@ -149,13 +149,13 @@ flowchart TB
 Linux 或 macOS：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/install.sh | bash
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/install.ps1 | iex
 ```
 
 安装程序会要求设置初始管理员，生成必要密钥，下载 GHCR Compose 配置并启动服务。
@@ -169,8 +169,8 @@ irm https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.ps1 |
 ### 方案 B：从源码启动
 
 ```bash
-git clone https://github.com/OpenByteInc/QuantDinger.git
-cd QuantDinger
+git clone https://github.com/OpenByteInc/QuantTrade.git
+cd QuantTrade
 cp backend_api_python/env.example backend_api_python/.env
 cp .env.example .env
 ```
@@ -341,7 +341,7 @@ docker compose -f docker-compose.yml -f docker-compose.production.yml -f docker-
 PC Web 与移动端源码位于各自独立的仓库；本仓库通过 Compose 使用它们发布的镜像。
 
 ```text
-QuantDinger/
+QuantTrade/
 |-- .github/workflows/                 CI、安全、兼容性与发布检查
 |-- backend_api_python/                后端应用及全部后端进程
 |   |-- app/
@@ -379,8 +379,8 @@ QuantDinger/
 |   |-- trading/                       策略和指标开发指南
 |   |-- api/                           Human API 文档
 |   `-- agent/                         Agent Gateway 与 MCP 文档
-|-- mcp_server/                        独立的 QuantDinger MCP Server 包
-|   |-- src/quantdinger_mcp/           MCP Server 与安全实现
+|-- mcp_server/                        独立的 QuantTrade MCP Server 包
+|   |-- src/quanttrade_mcp/           MCP Server 与安全实现
 |   `-- tests/                         MCP 契约与安全测试
 |-- ops/                               运行与监控配置
 |   |-- prometheus/                    采集配置和告警规则
@@ -422,7 +422,7 @@ HTTP 路由只负责校验、鉴权和结果映射，不应承载交易循环、
 | 新增长期运行进程行为 | `app/workers/`、`app/commands/` 或 `app/runtime/` | Compose 命令、健康检查、归属测试 |
 | 修改数据库结构 | `backend_api_python/migrations/` | 迁移测试、发布门禁与相关文档 |
 | 新增指标或告警 | `app/observability/` 与 `ops/` | 仪表盘、告警规则、可观测性文档 |
-| 新增 MCP 工具 | `mcp_server/src/quantdinger_mcp/` | Agent Gateway Scope、安全测试、Agent 文档 |
+| 新增 MCP 工具 | `mcp_server/src/quanttrade_mcp/` | Agent Gateway Scope、安全测试、Agent 文档 |
 
 Web 和移动端源码仓库独立发布 GHCR 镜像，只有从源码构建客户端时才需要 Node.js。
 更详细的归属规则见[架构说明](architecture/ARCHITECTURE.md)、
@@ -456,7 +456,7 @@ Web 和移动端源码仓库独立发布 GHCR 镜像，只有从源码构建客�
 
 ## 交易所合作邀请链接
 
-以下链接属于邀请或返佣链接。用户通过链接注册后，QuantDinger 可能获得佣金或手续费返还。
+以下链接属于邀请或返佣链接。用户通过链接注册后，QuantTrade 可能获得佣金或手续费返还。
 这不会向用户额外收取独立费用；返佣资格和具体规则由各交易所决定，并可能随时调整。
 注册前请仔细核对目标域名。
 
@@ -474,23 +474,23 @@ Web 和移动端源码仓库独立发布 GHCR 镜像，只有从源码构建客�
 ## 许可与商业说明
 
 - 后端源代码采用 [Apache License 2.0](../LICENSE)。
-- QuantDinger 是 **Open Byte Inc** 的产品，名称、Logo、产品身份和商业授权与代码许可分开管理。
+- QuantTrade 是 **Open Byte Inc** 的产品，名称、Logo、产品身份和商业授权与代码许可分开管理。
 - Web 前端源码发布在
-  [QuantDinger Frontend](https://github.com/OpenByteInc/QuantDinger-Vue)，适用其独立的源码可用许可证。
+  [QuantTrade Frontend](https://github.com/OpenByteInc/QuantTrade-Vue)，适用其独立的源码可用许可证。
 - 移动端 H5 和原生客户端源码发布在
-  [QuantDinger Mobile](https://github.com/OpenByteInc/QuantDinger-Mobile)，适用其独立的源码可用许可证。
+  [QuantTrade Mobile](https://github.com/OpenByteInc/QuantTrade-Mobile)，适用其独立的源码可用许可证。
 - 商标、品牌、署名和水印的使用规则见 [TRADEMARKS.md](../TRADEMARKS.md)。
-  Apache 2.0 不授予 QuantDinger 商标使用权。
+  Apache 2.0 不授予 QuantTrade 商标使用权。
 
 如需商业授权、前端源码、品牌授权或部署支持，可通过以下方式联系：
 
-- 官网：[quantdinger.com](https://www.quantdinger.com)
+- 官网：[quanttrade.com](https://www.quanttrade.com)
 - Telegram：[t.me/worldinbroker](https://t.me/worldinbroker)
-- 邮箱：[support@quantdinger.com](mailto:support@quantdinger.com)
+- 邮箱：[support@quanttrade.com](mailto:support@quanttrade.com)
 
 ## 法律声明与合规提示
 
-QuantDinger 仅用于**合法的研究、教育和合规交易场景**，不得用于欺诈、市场操纵、
+QuantTrade 仅用于**合法的研究、教育和合规交易场景**，不得用于欺诈、市场操纵、
 逃避制裁、洗钱或其他违法活动。部署者和使用者有责任遵守所在司法辖区适用的法律法规、
 许可要求、税务规则、券商或交易所条款以及数据合规要求。
 
@@ -505,27 +505,27 @@ QuantDinger 仅用于**合法的研究、教育和合规交易场景**，不得�
 ## 社区与支持
 
 <p>
-  <a href="https://t.me/quantdinger"><img src="badges/telegram-group.svg" alt="Telegram"></a>
+  <a href="https://t.me/quanttrade"><img src="badges/telegram-group.svg" alt="Telegram"></a>
   <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-服务器-5865F2?style=for-the-badge&logo=discord" alt="Discord"></a>
-  <a href="https://youtube.com/@quantdinger"><img src="https://img.shields.io/badge/YouTube-频道-FF0000?style=for-the-badge&logo=youtube" alt="YouTube"></a>
-  <a href="https://x.com/QuantDinger_EN"><img src="https://img.shields.io/badge/X-关注-000000?style=for-the-badge&logo=x" alt="X"></a>
+  <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-频道-FF0000?style=for-the-badge&logo=youtube" alt="YouTube"></a>
+  <a href="https://x.com/QuantTrade_EN"><img src="https://img.shields.io/badge/X-关注-000000?style=for-the-badge&logo=x" alt="X"></a>
 </p>
 
-- [官方网站](https://www.quantdinger.com)
+- [官方网站](https://www.quanttrade.com)
 - [贡献指南](../CONTRIBUTING.md)
 - [贡献者名单](../CONTRIBUTORS.md)
-- [问题反馈或功能建议](https://github.com/OpenByteInc/QuantDinger/issues)
-- 邮箱：[support@quantdinger.com](mailto:support@quantdinger.com)
+- [问题反馈或功能建议](https://github.com/OpenByteInc/QuantTrade/issues)
+- 邮箱：[support@quanttrade.com](mailto:support@quanttrade.com)
 
 ## 赞助商
 
-衷心感谢以下赞助商对 QuantDinger 持续开发和开源社区的支持：
+衷心感谢以下赞助商对 QuantTrade 持续开发和开源社区的支持：
 
 - [AtlasCloud](https://www.atlascloud.ai/)
 
 ## 支持项目
 
-如果 QuantDinger 对你有帮助，欢迎点一个 GitHub Star、参与贡献或通过打赏支持持续开发与基础设施费用。
+如果 QuantTrade 对你有帮助，欢迎点一个 GitHub Star、参与贡献或通过打赏支持持续开发与基础设施费用。
 
 加密货币打赏地址：
 
@@ -537,7 +537,7 @@ QuantDinger 仅用于**合法的研究、教育和合规交易场景**，不得�
 
 ## 鸣谢
 
-QuantDinger 建立在优秀的开源生态之上，特别感谢以下项目的维护者和贡献者：
+QuantTrade 建立在优秀的开源生态之上，特别感谢以下项目的维护者和贡献者：
 
 - [Flask](https://flask.palletsprojects.com/)
 - [Gunicorn](https://gunicorn.org/)
@@ -560,10 +560,10 @@ QuantDinger 建立在优秀的开源生态之上，特别感谢以下项目的�
 
 ## P.S.——关于名字
 
-**QuantDinger** 是向物理学家
+**QuantTrade** 是向物理学家
 **[薛定谔（Erwin Schrödinger）](https://zh.wikipedia.org/wiki/%E5%9F%83%E5%B0%94%E6%B8%A9%C2%B7%E8%96%9B%E5%AE%9A%E8%B0%94)**
 的一份小小致敬——名字里的“-dinger”，正是“Schrödinger”的尾巴。盒子里的猫是一个思想实验；
 每一条尚未下单的策略，都是它的小型版本——在订单真正成交之前，既盈利也亏损。
 回测打开盒子，实盘交易让波函数坍缩。请谨慎交易。
 
-<p align="center"><sub>如果 QuantDinger 对你有帮助，欢迎点一个 GitHub Star。</sub></p>
+<p align="center"><sub>如果 QuantTrade 对你有帮助，欢迎点一个 GitHub Star。</sub></p>

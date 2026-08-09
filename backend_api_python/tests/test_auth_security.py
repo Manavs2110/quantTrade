@@ -39,7 +39,7 @@ def test_secret_key_legacy_floor(monkeypatch):
     else:
         raise AssertionError("SECRET_KEY values shorter than 10 bytes must be rejected")
 
-    monkeypatch.setenv("SECRET_KEY", "quantdinger-secret-key-change-me")
+    monkeypatch.setenv("SECRET_KEY", "quanttrade-secret-key-change-me")
     try:
         Config.SECRET_KEY
     except RuntimeError:

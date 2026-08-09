@@ -97,6 +97,6 @@ def test_every_seed_template_completes_a_synthetic_v2_backtest():
             slippage=0,
         ).run()
 
-        assert result["engine"]["version"] == "quantdinger-strategy-api-v2", item["key"]
+        assert result["engine"]["version"] == "quanttrade-strategy-api-v2", item["key"]
         assert result["manifest"]["apiVersion"] == 2, item["key"]
         assert result["equityCurve"], item["key"]

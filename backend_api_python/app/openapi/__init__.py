@@ -1,5 +1,5 @@
 """
-OpenAPI / flask-smorest integration for the QuantDinger human web API.
+OpenAPI / flask-smorest integration for the QuantTrade human web API.
 
 Documented routes live here and are merged into ``docs/api/openapi.yaml`` by
 ``scripts/export_openapi.py``. Legacy Blueprint routes remain in ``app/routes/``
@@ -28,13 +28,13 @@ def _openapi_enabled() -> bool:
 
 def init_openapi(app: Flask) -> Api:
     """Register flask-smorest, shared components, and documented blueprints."""
-    app.config.setdefault("API_TITLE", "QuantDinger Web API")
+    app.config.setdefault("API_TITLE", "QuantTrade Web API")
     app.config.setdefault("API_VERSION", "1.0.0")
     app.config.setdefault("OPENAPI_VERSION", "3.0.3")
     app.config.setdefault(
         "OPENAPI_DESCRIPTION",
         (
-            "Human-facing REST API for QuantDinger. "
+            "Human-facing REST API for QuantTrade. "
             "Agent integrations use `/api/agent/v1` — see "
             "`docs/agent/agent-openapi.json`. "
             "Conventions: `docs/architecture/API_CONVENTIONS.md`."
@@ -47,8 +47,8 @@ def init_openapi(app: Flask) -> Api:
             "info": {
                 "description": app.config.get("OPENAPI_DESCRIPTION", ""),
                 "contact": {
-                    "name": "QuantDinger",
-                    "url": "https://github.com/OpenByteInc/quantdinger",
+                    "name": "QuantTrade",
+                    "url": "https://github.com/OpenByteInc/quanttrade",
                 },
                 "license": {
                     "name": "See repository LICENSE",
@@ -145,9 +145,9 @@ def init_openapi(app: Flask) -> Api:
 
     register_human_blueprints(api)
 
-    app.extensions["quantdinger_openapi_api"] = api
+    app.extensions["quanttrade_openapi_api"] = api
     return api
 
 
 def get_openapi_api(app: Flask) -> Api | None:
-    return app.extensions.get("quantdinger_openapi_api")
+    return app.extensions.get("quanttrade_openapi_api")

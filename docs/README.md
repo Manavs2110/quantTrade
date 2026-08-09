@@ -1,6 +1,6 @@
-# QuantDinger Documentation
+# QuantTrade Documentation
 
-This directory contains maintained documentation for the current QuantDinger
+This directory contains maintained documentation for the current QuantTrade
 release. Start with the [project README](../README.md) or the
 [Chinese project README](README_CN.md).
 

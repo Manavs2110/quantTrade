@@ -83,7 +83,7 @@ def test_legacy_default_admin_is_replaced_with_configured_credentials(monkeypatc
         [
             {
                 "id": 1,
-                "username": "quantdinger",
+                "username": "quanttrade",
                 "password_hash": "legacy-default-hash",
                 "email": "admin@example.com",
                 "role": "admin",
@@ -126,7 +126,7 @@ def test_customized_admin_password_is_never_overwritten(monkeypatch):
         [
             {
                 "id": 1,
-                "username": "quantdinger",
+                "username": "quanttrade",
                 "password_hash": "user-chosen-hash",
                 "email": "owner@example.com",
                 "role": "admin",
@@ -157,7 +157,7 @@ def test_existing_target_username_is_never_promoted_or_overwritten(monkeypatch):
         [
             {
                 "id": 1,
-                "username": "quantdinger",
+                "username": "quanttrade",
                 "password_hash": "legacy-default-hash",
                 "email": "admin@example.com",
                 "role": "admin",

@@ -1,13 +1,13 @@
-# QuantDinger — AI / Agent Integration (Design)
+# QuantTrade — AI / Agent Integration (Design)
 
 | Item | Value |
 |------|--------|
 | Status | Draft (for review and phased rollout) |
-| Audience | Maintainers; integrators wiring external AI agents into QuantDinger |
+| Audience | Maintainers; integrators wiring external AI agents into QuantTrade |
 | Depends on | [AGENT_ENVIRONMENT_DESIGN.md](AGENT_ENVIRONMENT_DESIGN.md) — three-layer contracts |
-| Repository | [QuantDinger](https://github.com/OpenByteInc/QuantDinger) |
+| Repository | [QuantTrade](https://github.com/OpenByteInc/QuantTrade) |
 
-> Companion to the multi-agent runtime design. That doc explains how *coding* agents work **inside the repo**. **This doc** explains how external and embedded **AI agents** consume QuantDinger as a **product** — research, strategy, backtest, and (carefully) execution.
+> Companion to the multi-agent runtime design. That doc explains how *coding* agents work **inside the repo**. **This doc** explains how external and embedded **AI agents** consume QuantTrade as a **product** — research, strategy, backtest, and (carefully) execution.
 
 ---
 
@@ -32,7 +32,7 @@
 
 | Persona | Example | Primary needs |
 |---------|---------|---------------|
-| **P1 Human trader** (existing) | QuantDinger user in browser | UI + REST + JWT session |
+| **P1 Human trader** (existing) | QuantTrade user in browser | UI + REST + JWT session |
 | **P2 In-product AI assistant** (existing) | `ai_chat` route, code-gen helpers | Same backend services, on behalf of a logged-in user |
 | **P3 External coding agent** | Cursor / Claude Code / Codex working *in the repo* | Repository contracts (covered by `AGENT_ENVIRONMENT_DESIGN.md`) |
 | **P4 External AI agent / app** *(new)* | Custom LLM workflow, MCP client, third-party automation | **Authenticated, scoped** access to research / backtest / (optional) trading |
@@ -109,7 +109,7 @@ Key decision: **the Agent Gateway is a thin layer**, not a parallel implementati
 
 ### 4.3 Identity model
 
-- A **Tenant** is the existing QuantDinger user (single-user or multi-user mode).
+- A **Tenant** is the existing QuantTrade user (single-user or multi-user mode).
 - An **Agent token** belongs to a Tenant and carries:
   - `agent_id` (human-readable label, e.g. `cursor-mcp`, `strategy-bot-1`)
   - `scopes` (subset of capability classes from §3)
@@ -214,7 +214,7 @@ MCP is **additive**: REST stays the source of truth, MCP only re-shapes it for c
 
 ## 8. Deployment topologies (self-hosted vs SaaS)
 
-QuantDinger ships as a **single backend** that intentionally supports two operational topologies. The Agent Gateway code is identical in both; the differences are entirely operator-controlled environment variables and where the database lives.
+QuantTrade ships as a **single backend** that intentionally supports two operational topologies. The Agent Gateway code is identical in both; the differences are entirely operator-controlled environment variables and where the database lives.
 
 ### 8.1 Topologies
 
@@ -227,7 +227,7 @@ QuantDinger ships as a **single backend** that intentionally supports two operat
 | Exchange credentials | Operator may store + use them | Recommended: do not accept; if you do, encrypt-at-rest and never expose via Agent Gateway (class C is admin-only) |
 | Rate limits | `rate_limit_per_min` per token, no global cap | Per-token + a per-tenant + per-IP outer cap (recommended; outside this code) |
 | Audit visibility | Operator | SaaS operator (you) sees everyone; tenant admins see only their own (already enforced by `user_id` filter in `/admin/audit`) |
-| MCP `BASE_URL` | `http://localhost:8888` (or LAN URL) | `https://ai.quantdinger.com` (or your hosted URL) |
+| MCP `BASE_URL` | `http://localhost:8888` (or LAN URL) | `https://ai.quanttrade.com` (or your hosted URL) |
 
 ### 8.2 The hosted-mode guard (V3.1.0+)
 
@@ -332,7 +332,7 @@ A1–A4 are **safe to ship without trading exposure**. A5/A6 are gated and rever
 | Job progress streaming (SSE) | Shipped | `GET /api/agent/v1/jobs/{id}/stream` — `snapshot` / `progress` / `ping` / `result` frames; resume via `?since=` or `Last-Event-ID` |
 | Token UI (Profile + admin audit) | Shipped | `ProfileAgentTokens.vue` at Profile → My Agent Token (`/api/agent/v1/me/tokens`); admin route `/agent-tokens` retained |
 | Hosted-mode hardening (`QUANTDINGER_DEPLOYMENT_MODE=saas`) | Shipped | `app/routes/agent_v1/admin.py` — issuance-time T-scope rejection + `paper_only` force-pin; covered by `tests/test_agent_v1_saas_guard.py` |
-| Published MCP package on PyPI | Shipped | [`quantdinger-mcp`](https://pypi.org/project/quantdinger-mcp/) — install via `pipx`, `uvx`, or `pip` |
+| Published MCP package on PyPI | Shipped | [`quanttrade-mcp`](https://pypi.org/project/quanttrade-mcp/) — install via `pipx`, `uvx`, or `pip` |
 | Live quick-order execution (T, self-host only) | Shipped, hard-gated | `app/routes/agent_v1/quick_trade.py`; requires live-capable token, explicit MCP confirmation, credential, and server flag |
 
 ## 13. Revision history

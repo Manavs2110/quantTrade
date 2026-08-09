@@ -73,7 +73,7 @@ DB_POOL_ACQUIRE_TIMEOUT = _env_int("DB_POOL_ACQUIRE_TIMEOUT", 10)
 DB_POOL_HEALTH_CHECK = _env_bool("DB_POOL_HEALTH_CHECK", True)
 DB_POOL_AUTO_CAP = _env_bool("DB_POOL_AUTO_CAP", True)
 DB_POOL_RESERVE_FOR_OTHER_CLIENTS = _env_int("DB_POOL_RESERVE_FOR_OTHER_CLIENTS", 20)
-DB_APPLICATION_NAME = os.getenv("DB_APPLICATION_NAME", "quantdinger_api").strip() or "quantdinger_api"
+DB_APPLICATION_NAME = os.getenv("DB_APPLICATION_NAME", "quanttrade_api").strip() or "quanttrade_api"
 
 
 def _get_database_url() -> str:
@@ -154,9 +154,9 @@ def _get_connection_pool():
                 maxconn=effective_max,
                 host=params.get('host', 'localhost'),
                 port=params.get('port', 5432),
-                user=params.get('user', 'quantdinger'),
+                user=params.get('user', 'quanttrade'),
                 password=params.get('password', ''),
-                dbname=params.get('dbname', 'quantdinger'),
+                dbname=params.get('dbname', 'quanttrade'),
                 connect_timeout=10,
                 application_name=DB_APPLICATION_NAME,
                 # Apply timezone at connection establishment so we don't need
@@ -213,9 +213,9 @@ def _probe_pg_connection_limit(params: Dict[str, Any]) -> Optional[Dict[str, int
         probe = psycopg2.connect(
             host=params.get('host', 'localhost'),
             port=params.get('port', 5432),
-            user=params.get('user', 'quantdinger'),
+            user=params.get('user', 'quanttrade'),
             password=params.get('password', ''),
-            dbname=params.get('dbname', 'quantdinger'),
+            dbname=params.get('dbname', 'quanttrade'),
             connect_timeout=5,
             application_name=f"{DB_APPLICATION_NAME}_pool_probe",
             options="-c timezone=UTC",

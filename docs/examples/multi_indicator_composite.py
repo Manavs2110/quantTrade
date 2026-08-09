@@ -1,5 +1,5 @@
 """
-QuantDinger chart-only indicator example: multi-indicator composite.
+QuantTrade chart-only indicator example: multi-indicator composite.
 
 This file demonstrates the current indicator contract:
 - read OHLCV data from df

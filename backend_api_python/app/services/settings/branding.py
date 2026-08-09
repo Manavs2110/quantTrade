@@ -7,17 +7,17 @@ from typing import Dict, List
 
 
 BRAND_DEFAULTS = {
-    "app_name": "QuantDinger",
-    "copyright": "© 2025-2026 QuantDinger. All rights reserved.",
-    "contact_email": "support@quantdinger.com",
-    "contact_support_url": "https://t.me/quantdinger",
-    "contact_feature_request_url": "https://github.com/OpenByteInc/QuantDinger/issues",
-    "contact_live_chat_url": "https://t.me/quantdinger",
-    "social_github": "https://github.com/OpenByteInc/QuantDinger",
-    "social_x": "https://x.com/quantdinger_en",
+    "app_name": "QuantTrade",
+    "copyright": "© 2025-2026 QuantTrade. All rights reserved.",
+    "contact_email": "support@quanttrade.com",
+    "contact_support_url": "https://t.me/quanttrade",
+    "contact_feature_request_url": "https://github.com/OpenByteInc/QuantTrade/issues",
+    "contact_live_chat_url": "https://t.me/quanttrade",
+    "social_github": "https://github.com/OpenByteInc/QuantTrade",
+    "social_x": "https://x.com/quanttrade_en",
     "social_discord": "https://discord.com/invite/tyx5B6TChr",
-    "social_telegram": "https://t.me/quantdinger",
-    "social_youtube": "https://youtube.com/@quantdinger",
+    "social_telegram": "https://t.me/quanttrade",
+    "social_youtube": "https://youtube.com/@quanttrade",
 }
 
 

@@ -64,13 +64,13 @@ jobs:
       postgres:
         image: postgres:18-alpine
         env:
-          POSTGRES_USER: quantdinger_test
-          POSTGRES_PASSWORD: quantdinger_test
-          POSTGRES_DB: quantdinger_test
+          POSTGRES_USER: quanttrade_test
+          POSTGRES_PASSWORD: quanttrade_test
+          POSTGRES_DB: quanttrade_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U quantdinger_test -d quantdinger_test"
+          --health-cmd "pg_isready -U quanttrade_test -d quanttrade_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -84,7 +84,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     env:
-      DATABASE_URL: postgresql://quantdinger_test:quantdinger_test@127.0.0.1:5432/quantdinger_test
+      DATABASE_URL: postgresql://quanttrade_test:quanttrade_test@127.0.0.1:5432/quanttrade_test
       DB_TYPE: postgresql
       REDIS_HOST: 127.0.0.1
       REDIS_PORT: 6379

@@ -1,12 +1,12 @@
 info:
-  description: 'Human-facing REST API for QuantDinger. Agent integrations use `/api/agent/v1`
+  description: 'Human-facing REST API for QuantTrade. Agent integrations use `/api/agent/v1`
     — see `docs/agent/agent-openapi.json`. Conventions: `docs/architecture/API_CONVENTIONS.md`.'
   contact:
-    name: QuantDinger
-    url: https://github.com/OpenByteInc/quantdinger
+    name: QuantTrade
+    url: https://github.com/OpenByteInc/quanttrade
   license:
     name: See repository LICENSE
-  title: QuantDinger Web API
+  title: QuantTrade Web API
   version: 1.0.0
 components:
   securitySchemes:
@@ -128,7 +128,7 @@ components:
       properties:
         name:
           type: string
-          example: QuantDinger Python API
+          example: QuantTrade Python API
         version:
           type: string
           example: 5.0.1
@@ -2192,7 +2192,7 @@ paths:
       operationId: getApiMarketConfig
       description: 'Public config for frontend (local mode).
 
-        Mirrors the old PHP `/addons/quantdinger/index/getConfig` shape.'
+        Mirrors the old PHP `/addons/quanttrade/index/getConfig` shape.'
       x-visibility: public
   /api/market/types:
     get:
@@ -4877,7 +4877,7 @@ paths:
         by editing ``.env`` (or the Settings page) — no frontend rebuild required.
 
 
-        Empty ENV values fall back to the bundled QuantDinger defaults so a fresh
+        Empty ENV values fall back to the bundled QuantTrade defaults so a fresh
 
         install still ships with working links instead of blanks.'
       tags:

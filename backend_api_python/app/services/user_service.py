@@ -61,7 +61,7 @@ class UserService:
     """User management service"""
 
     _password_changed_column_ready = False
-    BOOTSTRAP_DEFAULT_USERNAME = 'quantdinger'
+    BOOTSTRAP_DEFAULT_USERNAME = 'quanttrade'
     BOOTSTRAP_DEFAULT_PASSWORD = '123456'
     
     # Available roles (ordered by privilege level)
@@ -140,9 +140,9 @@ class UserService:
         """Return the configured bootstrap admin username."""
         try:
             from app.config.settings import Config
-            return str(Config.ADMIN_USER or os.getenv('ADMIN_USER', 'quantdinger') or 'quantdinger').strip()
+            return str(Config.ADMIN_USER or os.getenv('ADMIN_USER', 'quanttrade') or 'quanttrade').strip()
         except Exception:
-            return str(os.getenv('ADMIN_USER', 'quantdinger') or 'quantdinger').strip()
+            return str(os.getenv('ADMIN_USER', 'quanttrade') or 'quanttrade').strip()
 
     @classmethod
     def _configured_admin_email(cls) -> str:

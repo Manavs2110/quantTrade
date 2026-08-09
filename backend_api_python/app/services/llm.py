@@ -53,8 +53,8 @@ PROVIDER_CONFIGS = {
     },
     LLMProvider.GOOGLE: {
         "base_url": "https://generativelanguage.googleapis.com/v1beta",
-        "default_model": "gemini-1.5-flash",
-        "fallback_model": "gemini-1.5-flash",
+        "default_model": "gemini-2.0-flash",
+        "fallback_model": "gemini-2.0-flash",
     },
     LLMProvider.DEEPSEEK: {
         "base_url": "https://api.deepseek.com/v1",
@@ -277,7 +277,7 @@ class LLMService:
             raise requests.exceptions.ConnectionError(f"{msg}{hint}") from exc
 
         if stream:
-            response._quantdinger_llm_session = session
+            response._quanttrade_llm_session = session
         else:
             session.close()
         return response
@@ -294,8 +294,8 @@ class LLMService:
         
         # OpenRouter specific headers
         if "openrouter" in base_url:
-            headers["HTTP-Referer"] = "https://quantdinger.com"
-            headers["X-Title"] = "QuantDinger Analysis"
+            headers["HTTP-Referer"] = "https://quanttrade.com"
+            headers["X-Title"] = "QuantTrade Analysis"
 
         data = {
             "model": model,
@@ -528,8 +528,8 @@ class LLMService:
         if (api_key or "").strip():
             headers["Authorization"] = f"Bearer {api_key.strip()}"
         if "openrouter" in base_url:
-            headers["HTTP-Referer"] = "https://quantdinger.com"
-            headers["X-Title"] = "QuantDinger Analysis"
+            headers["HTTP-Referer"] = "https://quanttrade.com"
+            headers["X-Title"] = "QuantTrade Analysis"
 
         data = {
             "model": model,
@@ -545,7 +545,7 @@ class LLMService:
                 err_text = err.get("message") if isinstance(err, dict) else str(err or "")
             except Exception:
                 err_text = (response.text or "").strip()[:300]
-            session = getattr(response, "_quantdinger_llm_session", None)
+            session = getattr(response, "_quanttrade_llm_session", None)
             response.close()
             if session is not None:
                 session.close()
@@ -575,7 +575,7 @@ class LLMService:
                 if content:
                     yield content
         finally:
-            session = getattr(response, "_quantdinger_llm_session", None)
+            session = getattr(response, "_quanttrade_llm_session", None)
             response.close()
             if session is not None:
                 session.close()

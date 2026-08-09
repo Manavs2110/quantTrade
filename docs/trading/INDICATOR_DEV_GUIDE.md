@@ -1,9 +1,9 @@
-# QuantDinger Indicator Development Guide
+# QuantTrade Indicator Development Guide
 
-> Applies to: the current QuantDinger chart-indicator contract
+> Applies to: the current QuantTrade chart-indicator contract
 > Audience: first-time indicator authors, developers migrating Pine/TDX formulas, and reviewers of AI-generated code
 
-A QuantDinger indicator is a Python chart program that runs in the Indicator IDE. It reads the current K-line DataFrame, calculates aligned series, and returns plots, markers, and sparse chart layers through <code>output</code>.
+A QuantTrade indicator is a Python chart program that runs in the Indicator IDE. It reads the current K-line DataFrame, calculates aligned series, and returns plots, markers, and sparse chart layers through <code>output</code>.
 
 The most important boundary is: **an indicator is for chart analysis, not trade execution.**
 

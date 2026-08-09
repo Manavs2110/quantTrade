@@ -1,12 +1,12 @@
 ---
-name: quantdinger-agent-workflow
+name: quanttrade-agent-workflow
 description: >-
-  QuantDinger repo workflow for coding agents: layered contracts, safety
+  QuantTrade repo workflow for coding agents: layered contracts, safety
   boundaries, and where backend, strategies, and Docker live. Use when editing
   Python API, strategies, deployment, or docs/agent.
 ---
 
-# QuantDinger agent workflow
+# QuantTrade agent workflow
 
 ## When this applies
 
@@ -20,7 +20,7 @@ Use this skill whenever you change code or docs under this repository as a **cod
 ## Read first
 
 1. **`docs/agent/AGENT_ENVIRONMENT_DESIGN.md`** - SSOT for three layers: documentation contract -> command contract -> optional HTTP/MCP.
-2. **`docs/agent/AI_INTEGRATION_DESIGN.md`** - How external AI agents consume QuantDinger as a product (Agent Gateway, scopes, MCP, trading safety). Read this **before** adding any new endpoint or tool that an AI agent might call.
+2. **`docs/agent/AI_INTEGRATION_DESIGN.md`** - How external AI agents consume QuantTrade as a product (Agent Gateway, scopes, MCP, trading safety). Read this **before** adding any new endpoint or tool that an AI agent might call.
 3. **`docs/agent/AGENT_QUICKSTART.md`** - Operator/integrator walkthrough; mirrors the implemented `/api/agent/v1` surface.
 4. **`docs/agent/agent-openapi.json`** - Machine-readable contract; update it whenever you add or change an `/api/agent/v1/...` route.
 5. **`docs/agent/README.md`** - Index of agent-facing docs.
@@ -46,7 +46,7 @@ The Agent Gateway is mounted at **`/api/agent/v1`** by `app/routes/agent_v1/`.
   desktop IDEs), `sse`, and `streamable-http` (cloud agents / remote IDEs;
   also bind `QUANTDINGER_MCP_HOST` / `QUANTDINGER_MCP_PORT`). Add new tools
   there only after exposing the underlying capability via REST.
-- Admin UI: the Vue project at `QuantDinger-Vue-src/` ships **Profile -> My Agent Token**
+- Admin UI: the Vue project at `QuantTrade-Vue-src/` ships **Profile -> My Agent Token**
   for every logged-in user (`src/views/profile/components/ProfileAgentTokens.vue`,
   API `/api/agent/v1/me/tokens`). Admins retain `/agent-tokens` for audit.
   API client lives in `src/api/agent.js`.

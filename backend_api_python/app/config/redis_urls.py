@@ -48,5 +48,5 @@ def celery_result_backend_url() -> str:
 
 
 def cache_key(key: str) -> str:
-    namespace = os.getenv("REDIS_CACHE_NAMESPACE", "quantdinger:cache:v1").strip().strip(":")
+    namespace = os.getenv("REDIS_CACHE_NAMESPACE", "quanttrade:cache:v1").strip().strip(":")
     return f"{namespace}:{key}" if namespace else key

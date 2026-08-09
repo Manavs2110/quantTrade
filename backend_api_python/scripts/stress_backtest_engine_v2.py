@@ -13,7 +13,7 @@ from tests.helpers.backtest_stress_cases import heavy_stress_scenarios, run_scen
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run QuantDinger backtest engine v2 stress scenarios.")
+    parser = argparse.ArgumentParser(description="Run QuantTrade backtest engine v2 stress scenarios.")
     parser.add_argument("--json", action="store_true", help="print machine-readable JSON")
     args = parser.parse_args()
 

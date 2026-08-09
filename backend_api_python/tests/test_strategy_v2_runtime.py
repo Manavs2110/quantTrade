@@ -58,7 +58,7 @@ def rebalance(context, data):
 
     result = runner.run()
 
-    assert result["engine"]["version"] == "quantdinger-strategy-api-v2"
+    assert result["engine"]["version"] == "quanttrade-strategy-api-v2"
     assert result["manifest"]["strategyType"] == "portfolio"
     assert {trade["symbol"] for trade in result["rawTrades"]} == {"USStock:AAPL", "USStock:MSFT"}
     assert result["totalExecutions"] >= 2

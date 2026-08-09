@@ -23,6 +23,9 @@ except RuntimeError:
     asyncio.set_event_loop(asyncio.new_event_loop())
 
 import pytest
+import app.services
+import app.services.live_trading
+import app.services.live_trading.position_query
 from app import create_app
 
 

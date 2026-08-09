@@ -1,7 +1,7 @@
-# QuantDinger Python Backend
+# QuantTrade Python Backend
 
 This directory contains the Flask API, domain services, background workers,
-database migrations, OpenAPI integration, and backend tests for QuantDinger.
+database migrations, OpenAPI integration, and backend tests for QuantTrade.
 
 Start with the [project README](../README.md) for product installation. This
 document is the backend contributor and operator quick reference.

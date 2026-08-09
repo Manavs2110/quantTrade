@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
 #
-# QuantDinger interactive installer for Linux and macOS.
+# QuantTrade interactive installer for Linux and macOS.
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/install.sh | bash
 #
 # Custom install directory:
-#   curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.sh | bash -s -- /opt/quantdinger
+#   curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/install.sh | bash -s -- /opt/quanttrade
 #
 # Optional environment overrides:
 #   QUANTDINGER_INSTALL_REF=main
-#   QUANTDINGER_INSTALL_DIR=/opt/quantdinger
+#   QUANTDINGER_INSTALL_DIR=/opt/quanttrade
 #
 
 set -eu
@@ -31,9 +31,9 @@ else
     NC=''
 fi
 
-INSTALL_DIR="${1:-${QUANTDINGER_INSTALL_DIR:-$HOME/quantdinger}}"
+INSTALL_DIR="${1:-${QUANTDINGER_INSTALL_DIR:-$HOME/quanttrade}}"
 INSTALL_REF="${QUANTDINGER_INSTALL_REF:-main}"
-GITHUB_RAW="https://raw.githubusercontent.com/OpenByteInc/QuantDinger/${INSTALL_REF}"
+GITHUB_RAW="https://raw.githubusercontent.com/OpenByteInc/QuantTrade/${INSTALL_REF}"
 COMPOSE_FILE="docker-compose.yml"
 BACKEND_ENV="backend.env"
 ROOT_ENV=".env"
@@ -198,7 +198,7 @@ random_hex() {
 }
 
 check_prerequisites() {
-    say "${BLUE}QuantDinger installer${NC}"
+    say "${BLUE}QuantTrade installer${NC}"
     say "Install directory: ${INSTALL_DIR}"
     say "Source ref: ${INSTALL_REF}"
     say ""
@@ -260,7 +260,7 @@ collect_settings() {
         say "Change administrator credentials from Profile after signing in."
     else
         while true; do
-            ADMIN_USER_VALUE=$(read_line "Admin username" "${existing_user:-quantdinger}")
+            ADMIN_USER_VALUE=$(read_line "Admin username" "${existing_user:-quanttrade}")
             admin_user_length=${#ADMIN_USER_VALUE}
             if [ "$admin_user_length" -lt 3 ] || [ "$admin_user_length" -gt 50 ]; then
                 say "${RED}Admin username must be 3-50 characters.${NC}"
@@ -322,7 +322,7 @@ collect_settings() {
     fi
 
     existing_secret=$(env_get "$BACKEND_ENV" "SECRET_KEY")
-    if [ -n "$existing_secret" ] && [ "$existing_secret" != "quantdinger-secret-key-change-me" ] && [ "${#existing_secret}" -ge 10 ]; then
+    if [ -n "$existing_secret" ] && [ "$existing_secret" != "quanttrade-secret-key-change-me" ] && [ "${#existing_secret}" -ge 10 ]; then
         SECRET_KEY_VALUE="$existing_secret"
     else
         SECRET_KEY_VALUE=$(random_hex 32)
@@ -408,14 +408,14 @@ raise SystemExit(0 if user and user.get("role") == "admin" else 1)
     say "${RED}The configured administrator credentials do not match the database.${NC}"
     say "This usually means an existing PostgreSQL volume already contains a different account."
     say "Inspect the existing account and backend startup log with:"
-    say "  docker exec quantdinger-db psql -U quantdinger -d quantdinger -c \"SELECT id, username, role, status FROM qd_users;\""
+    say "  docker exec quanttrade-db psql -U quanttrade -d quanttrade -c \"SELECT id, username, role, status FROM qd_users;\""
     say "  ${COMPOSE_CMD} -f ${COMPOSE_FILE} logs backend"
     fail "Installation stopped because the administrator login could not be verified"
 }
 
 print_summary() {
     say ""
-    say "${GREEN}QuantDinger is ready.${NC}"
+    say "${GREEN}QuantTrade is ready.${NC}"
     say ""
     say "Web UI:      http://localhost:${FRONTEND_PORT_VALUE}"
     say "Mobile H5:   http://localhost:${MOBILE_PORT_VALUE}"

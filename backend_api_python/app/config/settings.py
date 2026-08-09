@@ -3,7 +3,7 @@ import os
 
 
 _INSECURE_SECRET_KEYS = {
-    "quantdinger-secret-key-change-me",
+    "quanttrade-secret-key-change-me",
 }
 # Compatibility floor for installations upgraded from releases that used
 # shorter session keys. New deployments should still generate 32 random bytes.
@@ -26,7 +26,7 @@ class MetaConfig(type):
 
     @property
     def APP_NAME(cls):
-        return 'QuantDinger Python API'
+        return 'QuantTrade Python API'
 
     @property
     def VERSION(cls):
@@ -48,7 +48,7 @@ class MetaConfig(type):
 
     @property
     def ADMIN_USER(cls):
-        return os.getenv('ADMIN_USER', 'quantdinger')
+        return os.getenv('ADMIN_USER', 'quanttrade')
 
     @property
     def ADMIN_PASSWORD(cls):

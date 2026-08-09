@@ -47,8 +47,8 @@ def _register_report_pdf_font(prefer_cjk: bool = False) -> str:
             continue
         try:
             if Path(path).exists():
-                pdfmetrics.registerFont(TTFont("QuantDingerSans", path))
-                return "QuantDingerSans"
+                pdfmetrics.registerFont(TTFont("QuantTradeSans", path))
+                return "QuantTradeSans"
         except Exception as e:
             logger.debug(f"Failed to register PDF font {path}: {e}")
     if prefer_cjk:
@@ -93,7 +93,7 @@ def _outlook_labels(language: str = "") -> dict[str, str]:
 
 def _report_pdf_labels(language: str = "") -> dict[str, str]:
     labels = {
-        "title": "QuantDinger AI Research Report",
+        "title": "QuantTrade AI Research Report",
         "subtitle": "AI-assisted market analysis for research use only",
         "target": "Target",
         "generated": "Generated",
@@ -112,7 +112,7 @@ def _report_pdf_labels(language: str = "") -> dict[str, str]:
     }
     overrides = {
         "zh-CN": {
-            "title": "QuantDinger AI 研究报告",
+            "title": "QuantTrade AI 研究报告",
             "subtitle": "AI 辅助市场分析，仅供研究参考",
             "target": "分析标的",
             "generated": "生成时间",
@@ -130,7 +130,7 @@ def _report_pdf_labels(language: str = "") -> dict[str, str]:
             "disclaimer": "本报告由 AI 生成，仅供研究参考，不构成投资建议。",
         },
         "zh-TW": {
-            "title": "QuantDinger AI 研究報告",
+            "title": "QuantTrade AI 研究報告",
             "subtitle": "AI 輔助市場分析，僅供研究參考",
             "target": "分析標的",
             "generated": "生成時間",
@@ -322,7 +322,7 @@ def build_ai_report_pdf(report: dict, target: dict | None = None, language: str 
         canvas_obj.setFillColor(colors.HexColor("#8a94a6"))
         canvas_obj.setFont(font_name, 7.5)
         canvas_obj.drawString(doc.leftMargin, 9 * mm, labels["disclaimer"])
-        canvas_obj.drawRightString(width - doc.rightMargin, 9 * mm, f"QuantDinger Research · {document.page}")
+        canvas_obj.drawRightString(width - doc.rightMargin, 9 * mm, f"QuantTrade Research · {document.page}")
         canvas_obj.restoreState()
 
     symbol = report.get("symbol") or target.get("symbol") or ""

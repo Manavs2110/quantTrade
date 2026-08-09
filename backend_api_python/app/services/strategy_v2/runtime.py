@@ -1020,18 +1020,24 @@ class MultiAssetSimulationBroker:
             }
             entry_quantity = max(float(entry.get("quantity") or 0.0), closing_quantity)
             entry_fee = float(entry.get("commission") or 0.0) * closing_quantity / entry_quantity
+            entry_price = float(entry.get("price") or old_cost)
+            exit_price = float(execution["price"])
             direction = 1.0 if old_amount > 0 else -1.0
-            gross_profit = (float(execution["price"]) - float(entry.get("price") or old_cost)) * closing_quantity * direction
+            pnl_exact = (exit_price - entry_price) * closing_quantity * direction
+            pnl_bps = ((exit_price - entry_price) / entry_price if entry_price > 0 else 0.0) * 10000.0 * direction
+            gross_profit = (exit_price - entry_price) * closing_quantity * direction
             profit = gross_profit - entry_fee - close_fee
             self.closed_trades.append({
                 "symbol": symbol,
                 "side": str(entry.get("side") or ("long" if old_amount > 0 else "short")),
                 "entry_time": str(entry.get("time") or execution["time"]),
                 "exit_time": str(execution["time"]),
-                "entry_price": float(entry.get("price") or old_cost),
-                "exit_price": float(execution["price"]),
+                "entry_price": entry_price,
+                "exit_price": exit_price,
                 "quantity": closing_quantity,
                 "amount": closing_quantity,
+                "pnl_exact": pnl_exact,
+                "pnl_bps": pnl_bps,
                 "profit": profit,
                 "gross_profit": gross_profit,
                 "entry_commission": entry_fee,
@@ -1071,7 +1077,7 @@ class MultiAssetSimulationBroker:
 
 
 class StrategyV2BacktestRunner:
-    VERSION = "quantdinger-strategy-api-v2"
+    VERSION = "quanttrade-strategy-api-v2"
 
     def __init__(
         self,

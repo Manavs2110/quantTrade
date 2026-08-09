@@ -61,7 +61,7 @@ def _redis_client():
 
 def _redis_inflight_key(key: str) -> str:
     digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    return f"quantdinger:fast-analysis:inflight:{digest}"
+    return f"quanttrade:fast-analysis:inflight:{digest}"
 
 
 def try_refund_credits(

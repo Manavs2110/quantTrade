@@ -21,7 +21,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[2]
 
 
 def _mcp_tool_names() -> set[str]:
-    server_path = BACKEND_ROOT / "mcp_server" / "src" / "quantdinger_mcp" / "server.py"
+    server_path = BACKEND_ROOT / "mcp_server" / "src" / "quanttrade_mcp" / "server.py"
     tree = ast.parse(server_path.read_text(encoding="utf-8"))
     for node in tree.body:
         if isinstance(node, ast.Assign):

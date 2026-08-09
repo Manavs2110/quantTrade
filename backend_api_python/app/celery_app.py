@@ -22,7 +22,7 @@ class FlaskContextTask(Task):
             return self.run(*args, **kwargs)
 
 
-celery_app = Celery("quantdinger", task_cls=FlaskContextTask)
+celery_app = Celery("quanttrade", task_cls=FlaskContextTask)
 celery_app.conf.update(
     broker_url=celery_broker_url(),
     result_backend=celery_result_backend_url(),
@@ -48,33 +48,33 @@ celery_app.conf.update(
         "app.tasks.maintenance",
     ),
     task_routes={
-        "quantdinger.tasks.fast_analysis": {"queue": "ai"},
-        "quantdinger.tasks.agent_job": {"queue": "jobs"},
-        "quantdinger.tasks.reflection": {"queue": "maintenance"},
-        "quantdinger.tasks.ai_calibration": {"queue": "maintenance"},
-        "quantdinger.tasks.market_catalog_sync": {"queue": "maintenance"},
-        "quantdinger.tasks.worker_heartbeat": {"queue": "maintenance"},
-        "quantdinger.tasks.cleanup_runtime_metadata": {"queue": "maintenance"},
+        "quanttrade.tasks.fast_analysis": {"queue": "ai"},
+        "quanttrade.tasks.agent_job": {"queue": "jobs"},
+        "quanttrade.tasks.reflection": {"queue": "maintenance"},
+        "quanttrade.tasks.ai_calibration": {"queue": "maintenance"},
+        "quanttrade.tasks.market_catalog_sync": {"queue": "maintenance"},
+        "quanttrade.tasks.worker_heartbeat": {"queue": "maintenance"},
+        "quanttrade.tasks.cleanup_runtime_metadata": {"queue": "maintenance"},
     },
     beat_schedule={
         "reflection-cycle": {
-            "task": "quantdinger.tasks.reflection",
+            "task": "quanttrade.tasks.reflection",
             "schedule": max(300, int(os.getenv("REFLECTION_WORKER_INTERVAL_SEC", "86400"))),
         },
         "ai-calibration-cycle": {
-            "task": "quantdinger.tasks.ai_calibration",
+            "task": "quanttrade.tasks.ai_calibration",
             "schedule": max(3600, int(os.getenv("AI_CALIBRATION_INTERVAL_SEC", "86400"))),
         },
         "market-catalog-sync": {
-            "task": "quantdinger.tasks.market_catalog_sync",
+            "task": "quanttrade.tasks.market_catalog_sync",
             "schedule": max(900, int(os.getenv("MARKET_CATALOG_SYNC_INTERVAL_SEC", "86400"))),
         },
         "celery-worker-heartbeat": {
-            "task": "quantdinger.tasks.worker_heartbeat",
+            "task": "quanttrade.tasks.worker_heartbeat",
             "schedule": 10.0,
         },
         "runtime-metadata-cleanup": {
-            "task": "quantdinger.tasks.cleanup_runtime_metadata",
+            "task": "quanttrade.tasks.cleanup_runtime_metadata",
             "schedule": 86400.0,
         },
     },

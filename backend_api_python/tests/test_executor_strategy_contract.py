@@ -137,7 +137,7 @@ def test_every_robot_runs_in_backtest_and_live_v2_engines(executor_type):
     )
     intents, _, _ = session.process({instrument: frame.iloc[:2]})
 
-    assert result["engine"]["version"] == "quantdinger-strategy-api-v2"
+    assert result["engine"]["version"] == "quanttrade-strategy-api-v2"
     assert result["manifest"]["apiVersion"] == 2
     assert result["totalExecutions"] >= 1
     assert intents

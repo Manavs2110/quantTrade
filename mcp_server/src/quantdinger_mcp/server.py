@@ -1,6 +1,6 @@
-"""QuantDinger MCP server.
+"""QuantTrade MCP server.
 
-This server is intentionally a thin wrapper over the QuantDinger Agent
+This server is intentionally a thin wrapper over the QuantTrade Agent
 Gateway (`/api/agent/v1`). The REST API stays the source of truth; MCP only
 exposes a curated tool surface for agent clients.
 """
@@ -69,7 +69,7 @@ MCP_TOOL_NAMES = (
 def _env(name: str, required: bool = True) -> str:
     value = (os.environ.get(name) or "").strip()
     if not value and required:
-        print(f"[quantdinger-mcp] missing required env var: {name}", file=sys.stderr)
+        print(f"[quanttrade-mcp] missing required env var: {name}", file=sys.stderr)
         sys.exit(2)
     return value
 
@@ -81,7 +81,7 @@ def _env_float(name: str, default: float) -> float:
     try:
         return float(raw)
     except ValueError:
-        print(f"[quantdinger-mcp] invalid {name}='{raw}', using {default}.", file=sys.stderr)
+        print(f"[quanttrade-mcp] invalid {name}='{raw}', using {default}.", file=sys.stderr)
         return default
 
 
@@ -92,7 +92,7 @@ def _env_int(name: str, default: int) -> int:
     try:
         return int(raw)
     except ValueError:
-        print(f"[quantdinger-mcp] invalid {name}='{raw}', using {default}.", file=sys.stderr)
+        print(f"[quanttrade-mcp] invalid {name}='{raw}', using {default}.", file=sys.stderr)
         return default
 
 
@@ -118,7 +118,7 @@ class _StaticTokenVerifier:
             return None
         return AccessToken(
             token=token,
-            client_id="quantdinger-mcp-client",
+            client_id="quanttrade-mcp-client",
             scopes=["mcp"],
         )
 
@@ -164,14 +164,14 @@ def _request(method: str, path: str, **kwargs: Any) -> Any:
         return {
             "error": True,
             "status": 504,
-            "body": {"message": "QuantDinger Agent Gateway request timed out", "retriable": True},
+            "body": {"message": "QuantTrade Agent Gateway request timed out", "retriable": True},
         }
     except httpx.RequestError as exc:
         return {
             "error": True,
             "status": 503,
             "body": {
-                "message": "QuantDinger Agent Gateway is unavailable",
+                "message": "QuantTrade Agent Gateway is unavailable",
                 "retriable": True,
                 "details": str(exc),
             },
@@ -194,13 +194,13 @@ def _unwrap(r: httpx.Response) -> Any:
 _auth_settings, _token_verifier = _http_auth_config()
 
 mcp = FastMCP(
-    "quantdinger",
+    "quanttrade",
     host=MCP_HOST,
     port=MCP_PORT,
     auth=_auth_settings,
     token_verifier=_token_verifier,
     instructions=(
-        "Tools for the QuantDinger self-hosted quant platform. "
+        "Tools for the QuantTrade self-hosted quant platform. "
         "All tools are tenant-scoped via the configured agent token. "
         "Live order placement is available only through place_quick_order with "
         "T scope, confirm_order=true, and confirm_live_trading=true when the "
@@ -725,7 +725,7 @@ def _resolve_transport() -> str:
         raw = "streamable-http"
     if raw not in _TRANSPORTS:
         print(
-            f"[quantdinger-mcp] unknown transport '{raw}'. "
+            f"[quanttrade-mcp] unknown transport '{raw}'. "
             f"Expected one of: {sorted(_TRANSPORTS)} (or http/streaming-http alias).",
             file=sys.stderr,
         )
@@ -749,7 +749,7 @@ def _apply_http_settings_from_env() -> None:
             settings.port = int(port_raw)
         except Exception:
             print(
-                f"[quantdinger-mcp] invalid QUANTDINGER_MCP_PORT='{port_raw}', ignoring.",
+                f"[quanttrade-mcp] invalid QUANTDINGER_MCP_PORT='{port_raw}', ignoring.",
                 file=sys.stderr,
             )
 
@@ -762,13 +762,13 @@ def _validate_network_security(transport: str) -> None:
     if MCP_AUTH_TOKEN:
         if len(MCP_AUTH_TOKEN) < 32:
             print(
-                "[quantdinger-mcp] QUANTDINGER_MCP_AUTH_TOKEN must be at least 32 characters.",
+                "[quanttrade-mcp] QUANTDINGER_MCP_AUTH_TOKEN must be at least 32 characters.",
                 file=sys.stderr,
             )
             sys.exit(2)
         if secrets.compare_digest(MCP_AUTH_TOKEN, AGENT_TOKEN):
             print(
-                "[quantdinger-mcp] inbound MCP auth token must differ from the Agent Gateway token.",
+                "[quanttrade-mcp] inbound MCP auth token must differ from the Agent Gateway token.",
                 file=sys.stderr,
             )
             sys.exit(2)
@@ -777,12 +777,12 @@ def _validate_network_security(transport: str) -> None:
         return
     if _truthy_env("QUANTDINGER_MCP_ALLOW_INSECURE_HTTP"):
         print(
-            "[quantdinger-mcp] WARNING: unauthenticated MCP HTTP is enabled on a non-loopback host.",
+            "[quanttrade-mcp] WARNING: unauthenticated MCP HTTP is enabled on a non-loopback host.",
             file=sys.stderr,
         )
         return
     print(
-        "[quantdinger-mcp] refusing unauthenticated MCP HTTP on a non-loopback host. "
+        "[quanttrade-mcp] refusing unauthenticated MCP HTTP on a non-loopback host. "
         "Set QUANTDINGER_MCP_AUTH_TOKEN or explicitly set "
         "QUANTDINGER_MCP_ALLOW_INSECURE_HTTP=true behind a trusted private proxy.",
         file=sys.stderr,

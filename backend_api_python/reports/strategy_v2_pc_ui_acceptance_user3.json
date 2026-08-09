@@ -49,6 +49,6 @@
     "frontendLint": "passed",
     "encodingAudit": "passed",
     "frontendProductionBuild": "passed",
-    "containersHealthy": ["quantdinger-backend", "quantdinger-trading-worker", "quantdinger-scheduler-worker"]
+    "containersHealthy": ["quanttrade-backend", "quanttrade-trading-worker", "quanttrade-scheduler-worker"]
   }
 }

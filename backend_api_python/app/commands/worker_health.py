@@ -20,7 +20,7 @@ def main() -> None:
     if args.role in {"trading", "scheduler"} and not credential_key:
         if (
             len(session_key.encode("utf-8")) < 10
-            or session_key == "quantdinger-secret-key-change-me"
+            or session_key == "quanttrade-secret-key-change-me"
         ):
             sys.exit(1)
 

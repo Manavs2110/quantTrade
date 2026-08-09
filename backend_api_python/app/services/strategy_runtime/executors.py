@@ -18,11 +18,11 @@ def executor_engine_compatibility() -> Dict[str, Any]:
         },
         "backtest": {
             "supported": True,
-            "engine": "quantdinger-strategy-api-v2",
+            "engine": "quanttrade-strategy-api-v2",
         },
         "live": {
             "supported": True,
-            "engine": "quantdinger-strategy-api-v2",
+            "engine": "quanttrade-strategy-api-v2",
             "credential_required": True,
         },
         "markets": ["Crypto"],

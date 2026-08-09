@@ -1,56 +1,56 @@
 groups:
-  - name: quantdinger-runtime
+  - name: quanttrade-runtime
     rules:
-      - alert: QuantDingerApiDown
-        expr: up{job="quantdinger-api"} == 0
+      - alert: QuantTradeApiDown
+        expr: up{job="quanttrade-api"} == 0
         for: 2m
         labels:
           severity: critical
         annotations:
-          summary: QuantDinger API is unavailable
+          summary: QuantTrade API is unavailable
 
-      - alert: QuantDingerWorkerMissing
-        expr: quantdinger_workers_healthy{role=~"trading|scheduler|celery"} < 1
+      - alert: QuantTradeWorkerMissing
+        expr: quanttrade_workers_healthy{role=~"trading|scheduler|celery"} < 1
         for: 2m
         labels:
           severity: critical
         annotations:
-          summary: Required QuantDinger worker is missing
+          summary: Required QuantTrade worker is missing
           description: "No fresh heartbeat for {{ $labels.role }}."
 
-      - alert: QuantDingerHighApiErrorRate
+      - alert: QuantTradeHighApiErrorRate
         expr: |
-          sum(rate(quantdinger_http_requests_total{status=~"5.."}[5m]))
+          sum(rate(quanttrade_http_requests_total{status=~"5.."}[5m]))
           /
-          clamp_min(sum(rate(quantdinger_http_requests_total[5m])), 0.001)
+          clamp_min(sum(rate(quanttrade_http_requests_total[5m])), 0.001)
           > 0.05
         for: 5m
         labels:
           severity: warning
         annotations:
-          summary: QuantDinger API error rate exceeds 5 percent
+          summary: QuantTrade API error rate exceeds 5 percent
 
-      - alert: QuantDingerSlowApi
+      - alert: QuantTradeSlowApi
         expr: |
           histogram_quantile(
             0.95,
-            sum(rate(quantdinger_http_request_duration_seconds_bucket[5m])) by (le)
+            sum(rate(quanttrade_http_request_duration_seconds_bucket[5m])) by (le)
           ) > 2
         for: 10m
         labels:
           severity: warning
         annotations:
-          summary: QuantDinger API p95 latency exceeds two seconds
+          summary: QuantTrade API p95 latency exceeds two seconds
 
-      - alert: QuantDingerStrategyCommandFailures
-        expr: quantdinger_strategy_commands{status="failed"} > 0
+      - alert: QuantTradeStrategyCommandFailures
+        expr: quanttrade_strategy_commands{status="failed"} > 0
         for: 5m
         labels:
           severity: warning
         annotations:
           summary: Durable strategy commands failed during the last 24 hours
 
-      - alert: QuantDingerPostgresExporterDown
+      - alert: QuantTradePostgresExporterDown
         expr: up{job="postgres"} == 0
         for: 3m
         labels:
@@ -58,7 +58,7 @@ groups:
         annotations:
           summary: PostgreSQL exporter is unavailable
 
-      - alert: QuantDingerRedisExporterDown
+      - alert: QuantTradeRedisExporterDown
         expr: up{job=~"redis-cache|redis-jobs"} == 0
         for: 3m
         labels:

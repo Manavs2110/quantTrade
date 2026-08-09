@@ -1,11 +1,11 @@
 # MCP Setup
 
-QuantDinger's MCP server wraps the Agent Gateway and keeps the REST API as the source of truth.
+QuantTrade's MCP server wraps the Agent Gateway and keeps the REST API as the source of truth.
 
 ## Install
 
 ```bash
-pip install "quantdinger-mcp==0.4.0"
+pip install "quanttrade-mcp==0.4.0"
 ```
 
 For repository development, use `pip install -e ./mcp_server` instead.
@@ -17,7 +17,7 @@ QUANTDINGER_BASE_URL=http://localhost:8888
 QUANTDINGER_AGENT_TOKEN=qd_agent_xxx
 ```
 
-Run `quantdinger-mcp` for the default `stdio` transport. For network use, set `QUANTDINGER_MCP_TRANSPORT=sse` or `streamable-http`, plus optional `QUANTDINGER_MCP_HOST` and `QUANTDINGER_MCP_PORT`.
+Run `quanttrade-mcp` for the default `stdio` transport. For network use, set `QUANTDINGER_MCP_TRANSPORT=sse` or `streamable-http`, plus optional `QUANTDINGER_MCP_HOST` and `QUANTDINGER_MCP_PORT`.
 
 Non-loopback network listeners are denied by default unless `QUANTDINGER_MCP_AUTH_TOKEN` is set to a distinct secret of at least 32 characters. Configure `QUANTDINGER_MCP_PUBLIC_URL` to the externally reachable HTTPS base URL and send the inbound token as a Bearer token from the MCP client. The inbound token protects the MCP listener; `QUANTDINGER_AGENT_TOKEN` remains the separate upstream tenant credential.
 
@@ -28,8 +28,8 @@ A typical stdio client entry is:
 ```json
 {
   "mcpServers": {
-    "quantdinger": {
-      "command": "quantdinger-mcp",
+    "quanttrade": {
+      "command": "quanttrade-mcp",
       "env": {
         "QUANTDINGER_BASE_URL": "http://localhost:8888",
         "QUANTDINGER_AGENT_TOKEN": "qd_agent_xxx"

@@ -1,12 +1,12 @@
 <div align="center">
-  <a href="https://github.com/OpenByteInc/QuantDinger">
-    <img src="docs/screenshots/logo.jpg" alt="QuantDinger logo" width="180" height="180">
+  <a href="https://github.com/OpenByteInc/QuantTrade">
+    <img src="docs/screenshots/logo.jpg" alt="QuantTrade logo" width="180" height="180">
   </a>
 
-  <h1>QuantDinger</h1>
+  <h1>QuantTrade</h1>
   <p><strong>Open-source AI Trading OS</strong></p>
   <p>Turn trading ideas into Python strategies, backtests, paper trading, live execution, and monitoring — all in one self-hosted stack.</p>
-  <p><strong>QuantDinger is a product of Open Byte Inc.</strong></p>
+  <p><strong>QuantTrade is a product of Open Byte Inc.</strong></p>
   <p><em>AI research → Strategy code → Backtest → Paper/Live execution → Monitoring</em></p>
 
   <p>
@@ -20,20 +20,20 @@
   </p>
 
   <p>
-    <a href="https://ai.quantdinger.com"><strong>Live App</strong></a>
+    <a href="https://ai.quanttrade.com"><strong>Live App</strong></a>
     ·
-    <a href="https://www.quantdinger.com"><strong>Website</strong></a>
+    <a href="https://www.quanttrade.com"><strong>Website</strong></a>
     ·
     <a href="https://www.youtube.com/watch?v=tNAZ9uMiUUw"><strong>Video Demo</strong></a>
     ·
-    <a href="mailto:support@quantdinger.com"><strong>Official Support Email</strong></a>
+    <a href="mailto:support@quanttrade.com"><strong>Official Support Email</strong></a>
   </p>
 
   <p>
-    <a href="https://t.me/quantdinger"><img src="https://img.shields.io/badge/Telegram-Join-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
+    <a href="https://t.me/quanttrade"><img src="https://img.shields.io/badge/Telegram-Join-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
     <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-Server-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord"></a>
-    <a href="https://youtube.com/@quantdinger"><img src="https://img.shields.io/badge/YouTube-%40quantdinger-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
-    <a href="https://x.com/QuantDinger_EN"><img src="docs/badges/x-quantdinger.svg" alt="X @QuantDinger_EN"></a>
+    <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-%40quanttrade-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
+    <a href="https://x.com/QuantTrade_EN"><img src="docs/badges/x-quanttrade.svg" alt="X @QuantTrade_EN"></a>
   </p>
 
   <p>
@@ -42,18 +42,18 @@
     <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 18">
     <img src="https://img.shields.io/badge/Redis-8-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis 8">
     <img src="docs/badges/docker-compose.svg" alt="Docker Compose">
-    <a href="https://github.com/OpenByteInc/QuantDinger/releases/latest"><img src="docs/badges/latest-release.svg" alt="Latest release"></a>
+    <a href="https://github.com/OpenByteInc/QuantTrade/releases/latest"><img src="docs/badges/latest-release.svg" alt="Latest release"></a>
   </p>
 </div>
 
-> QuantDinger can submit real orders when live trading is explicitly enabled.
+> QuantTrade can submit real orders when live trading is explicitly enabled.
 > Start with paper trading, use restricted API keys, and review the risk and
 > compliance requirements for your jurisdiction. This project does not provide
 > investment advice.
 
-## What QuantDinger is
+## What QuantTrade is
 
-QuantDinger is an **open-source AI Trading OS** for independent traders, Python
+QuantTrade is an **open-source AI Trading OS** for independent traders, Python
 strategy authors, and small teams. Its local-first, self-hosted design keeps
 market data, strategy code, broker credentials, and deployment under the
 operator's control.
@@ -93,7 +93,7 @@ same semantic version with a leading `v`, for example `v5.0.1`.
 ## Architecture
 
 <p align="center">
-  <img src="docs/screenshots/architecture-v5.png" alt="QuantDinger v5 architecture covering clients, Agent Gateway, core platform, workers, infrastructure, observability, and the closed-loop trading workflow" width="100%">
+  <img src="docs/screenshots/architecture-v5.png" alt="QuantTrade v5 architecture covering clients, Agent Gateway, core platform, workers, infrastructure, observability, and the closed-loop trading workflow" width="100%">
 </p>
 
 <p align="center"><sub>The editable source is available as <a href="docs/screenshots/architecture-v5.svg">architecture-v5.svg</a>.</sub></p>
@@ -159,13 +159,13 @@ not required.
 Linux or macOS:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/install.sh | bash
 ```
 
 Windows PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/install.ps1 | iex
 ```
 
 The installer asks for the initial administrator credentials, generates the
@@ -185,12 +185,12 @@ Detailed guides: [English](docs/deployment/ADMIN_AND_SETTINGS_TROUBLESHOOTING_EN
 On a fresh database, the backend creates the initial administrator from
 `ADMIN_USER`, `ADMIN_PASSWORD`, and optional `ADMIN_EMAIL`. Passwords are stored
 as hashes, never as plaintext. An existing PostgreSQL volume is not overwritten:
-the backend only replaces the untouched legacy `quantdinger` / `123456`
+the backend only replaces the untouched legacy `quanttrade` / `123456`
 administrator when a non-default administrator is explicitly configured. It
 never overwrites an account whose password was already changed, and it refuses
 to promote an existing account that already uses the requested username.
 
-Manual Docker deployments retain `quantdinger` / `123456` only for backward
+Manual Docker deployments retain `quanttrade` / `123456` only for backward
 compatibility when the administrator variables are left at their defaults. This
 credential is not suitable for an internet-facing deployment; change it before
 first start or immediately after the first login. The one-command installer does
@@ -220,8 +220,8 @@ legacy-image recovery and rootless/NFS notes.
 ### Option B: source checkout
 
 ```bash
-git clone https://github.com/OpenByteInc/QuantDinger.git
-cd QuantDinger
+git clone https://github.com/OpenByteInc/QuantTrade.git
+cd QuantTrade
 cp backend_api_python/env.example backend_api_python/.env
 cp .env.example .env
 ```
@@ -407,7 +407,7 @@ client source code live in separate repositories; this repository consumes their
 published images in the Compose stacks.
 
 ```text
-QuantDinger/
+QuantTrade/
 |-- .github/workflows/                 CI, security, compatibility, and release checks
 |-- backend_api_python/                Backend application and all backend processes
 |   |-- app/
@@ -446,8 +446,8 @@ QuantDinger/
 |   |-- trading/                       Strategy and indicator development guides
 |   |-- api/                           Human API documentation
 |   `-- agent/                         Agent Gateway and MCP documentation
-|-- mcp_server/                        Standalone QuantDinger MCP server package
-|   |-- src/quantdinger_mcp/           MCP server and security implementation
+|-- mcp_server/                        Standalone QuantTrade MCP server package
+|   |-- src/quanttrade_mcp/           MCP server and security implementation
 |   `-- tests/                         MCP contract and security tests
 |-- ops/                               Runtime operations configuration
 |   |-- prometheus/                    Scrape configuration and alert rules
@@ -490,7 +490,7 @@ loops, exchange-specific behavior, or large database workflows.
 | Add long-lived process behavior | `app/workers/`, `app/commands/`, or `app/runtime/` | Compose command, health checks, ownership tests |
 | Change the database schema | `backend_api_python/migrations/` | migration/release-gate tests and docs |
 | Add metrics or alerts | `app/observability/` and `ops/` | dashboard, alert rule, observability docs |
-| Add an MCP tool | `mcp_server/src/quantdinger_mcp/` | Agent Gateway scope, security tests, agent docs |
+| Add an MCP tool | `mcp_server/src/quanttrade_mcp/` | Agent Gateway scope, security tests, agent docs |
 
 The web and mobile repositories publish their own GHCR images. Node.js is only
 needed when building those clients from source. For deeper ownership rules, read
@@ -526,7 +526,7 @@ for high-risk changes.
 
 ## Exchange partner links
 
-These are referral links. QuantDinger may receive a commission or trading-fee
+These are referral links. QuantTrade may receive a commission or trading-fee
 rebate when a user registers through one of them. This does not add a separate
 charge to the user; eligibility and terms are controlled by each venue and may
 change. Always verify the destination domain before creating an account.
@@ -546,13 +546,13 @@ and **Broker Accounts → Open account**.
 ## License and commercial terms
 
 - Backend source code is licensed under [Apache License 2.0](LICENSE).
-- QuantDinger is a product of **Open Byte Inc**. The name, logo, product
+- QuantTrade is a product of **Open Byte Inc**. The name, logo, product
   identity, and commercial licensing are managed separately from the code license.
 - Web frontend source is published in
-  [QuantDinger Frontend](https://github.com/OpenByteInc/QuantDinger-Vue) under
+  [QuantTrade Frontend](https://github.com/OpenByteInc/QuantTrade-Vue) under
   its own source-available license.
 - Mobile H5 and native client source is published in
-  [QuantDinger Mobile](https://github.com/OpenByteInc/QuantDinger-Mobile) under
+  [QuantTrade Mobile](https://github.com/OpenByteInc/QuantTrade-Mobile) under
   its own source-available license.
 - Trademark, branding, attribution, and watermark use is governed by
   [TRADEMARKS.md](TRADEMARKS.md). Apache 2.0 does not grant trademark rights.
@@ -560,13 +560,13 @@ and **Broker Accounts → Open account**.
 For commercial licensing, frontend source access, branding authorization, or
 deployment support:
 
-- Website: [quantdinger.com](https://www.quantdinger.com)
+- Website: [quanttrade.com](https://www.quanttrade.com)
 - Telegram: [t.me/worldinbroker](https://t.me/worldinbroker)
-- Email: [support@quantdinger.com](mailto:support@quantdinger.com)
+- Email: [support@quanttrade.com](mailto:support@quanttrade.com)
 
 ## Legal notice and compliance
 
-QuantDinger is intended for **lawful research, education, and compliant trading
+QuantTrade is intended for **lawful research, education, and compliant trading
 only**. It must not be used for fraud, market manipulation, sanctions evasion,
 money laundering, or other illegal activity. Operators are responsible for
 following the laws, licensing requirements, tax rules, broker or exchange terms,
@@ -589,28 +589,28 @@ arising from use or misuse of the software.
 ## Community and support
 
 <p>
-  <a href="https://t.me/quantdinger"><img src="docs/badges/telegram-group.svg" alt="Telegram"></a>
+  <a href="https://t.me/quanttrade"><img src="docs/badges/telegram-group.svg" alt="Telegram"></a>
   <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-Server-5865F2?style=for-the-badge&logo=discord" alt="Discord"></a>
-  <a href="https://youtube.com/@quantdinger"><img src="https://img.shields.io/badge/YouTube-Channel-FF0000?style=for-the-badge&logo=youtube" alt="YouTube"></a>
-  <a href="https://x.com/QuantDinger_EN"><img src="https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x" alt="X"></a>
+  <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-Channel-FF0000?style=for-the-badge&logo=youtube" alt="YouTube"></a>
+  <a href="https://x.com/QuantTrade_EN"><img src="https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x" alt="X"></a>
 </p>
 
-- [Website](https://www.quantdinger.com)
+- [Website](https://www.quanttrade.com)
 - [Contributing guide](CONTRIBUTING.md)
 - [Contributors](CONTRIBUTORS.md)
-- [Report bugs or request features](https://github.com/OpenByteInc/QuantDinger/issues)
-- Email: [support@quantdinger.com](mailto:support@quantdinger.com)
+- [Report bugs or request features](https://github.com/OpenByteInc/QuantTrade/issues)
+- Email: [support@quanttrade.com](mailto:support@quanttrade.com)
 
 ## Sponsors
 
-We sincerely thank the following sponsor for supporting QuantDinger's continued
+We sincerely thank the following sponsor for supporting QuantTrade's continued
 development and open-source community:
 
 - [AtlasCloud](https://www.atlascloud.ai/)
 
 ## Support the project
 
-If QuantDinger is useful to you, a GitHub star, contribution, or donation helps
+If QuantTrade is useful to you, a GitHub star, contribution, or donation helps
 fund ongoing development and infrastructure.
 
 Crypto donation address:
@@ -624,7 +624,7 @@ the project maintainers before sending funds.
 
 ## Acknowledgements
 
-QuantDinger stands on top of a strong open-source ecosystem. Special thanks to
+QuantTrade stands on top of a strong open-source ecosystem. Special thanks to
 the maintainers and contributors of projects including:
 
 - [Flask](https://flask.palletsprojects.com/)
@@ -648,11 +648,11 @@ the maintainers and contributors of projects including:
 
 ## P.S. — A note on the name
 
-**QuantDinger** is a small tribute to
+**QuantTrade** is a small tribute to
 **[Erwin Schrödinger](https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger)** —
 the “-dinger” in our name is the tail of “Schrödinger”. The cat in the box was a
 thought experiment; every un-fired strategy is its own little version of it —
 simultaneously winning and losing until the order actually fills. Backtests open
 the box. Live trading collapses the wavefunction. Trade carefully.
 
-<p align="center"><sub>If QuantDinger is useful to you, a GitHub star helps the project a lot.</sub></p>
+<p align="center"><sub>If QuantTrade is useful to you, a GitHub star helps the project a lot.</sub></p>

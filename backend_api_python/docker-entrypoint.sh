@@ -1,11 +1,11 @@
 #!/bin/sh
-# QuantDinger Docker Entrypoint Script
+# QuantTrade Docker Entrypoint Script
 # Checks and validates SECRET_KEY before starting the application
 
 set -e
 
 echo "============================================"
-echo "  QuantDinger Backend - Starting..."
+echo "  QuantTrade Backend - Starting..."
 echo "============================================"
 
 # Check if .env file exists
@@ -13,15 +13,15 @@ if [ ! -f /app/.env ]; then
     echo "[WARNING] .env file not found at /app/.env"
     echo "Creating .env from env.example..."
     if [ -f /app/env.example ]; then
-        if cp /app/env.example /app/.env 2>/tmp/quantdinger-env-copy.err; then
+        if cp /app/env.example /app/.env 2>/tmp/quanttrade-env-copy.err; then
             echo "[INFO] Created .env from env.example"
             echo "[IMPORTANT] Please edit /app/.env and set a secure SECRET_KEY before restarting!"
         else
-            echo "[WARNING] Cannot create /app/.env: $(cat /tmp/quantdinger-env-copy.err)"
+            echo "[WARNING] Cannot create /app/.env: $(cat /tmp/quanttrade-env-copy.err)"
             echo "[WARNING] Continuing with container environment variables only."
             echo "[TIP] Create the host env file before starting Docker:"
             echo "      cp backend_api_python/env.example backend_api_python/.env"
-            rm -f /tmp/quantdinger-env-copy.err
+            rm -f /tmp/quanttrade-env-copy.err
         fi
     else
         echo "[WARNING] env.example not found. Continuing with container environment variables only."
@@ -29,7 +29,7 @@ if [ ! -f /app/.env ]; then
 fi
 
 # Check SECRET_KEY configuration
-DEFAULT_SECRET="quantdinger-secret-key-change-me"
+DEFAULT_SECRET="quanttrade-secret-key-change-me"
 CURRENT_SECRET=$(grep -E "^SECRET_KEY=" /app/.env 2>/dev/null | cut -d'=' -f2- | tr -d '"' | tr -d "'" | xargs || true)
 CURRENT_SECRET=${CURRENT_SECRET:-${SECRET_KEY:-}}
 
@@ -105,15 +105,15 @@ fi
 if [ -n "${PROMETHEUS_MULTIPROC_DIR:-}" ]; then
     mkdir -p "$PROMETHEUS_MULTIPROC_DIR"
     rm -f "$PROMETHEUS_MULTIPROC_DIR"/*.db
-    chown -R quantdinger:quantdinger "$PROMETHEUS_MULTIPROC_DIR" 2>/dev/null || true
+    chown -R quanttrade:quanttrade "$PROMETHEUS_MULTIPROC_DIR" 2>/dev/null || true
 fi
 
 # Runtime processes do not need root privileges. The entrypoint keeps root only
 # long enough to initialize bind-mounted secrets and volume ownership.
-if [ "$(id -u)" = "0" ] && id quantdinger >/dev/null 2>&1; then
-    chown -R quantdinger:quantdinger /app/logs /app/data 2>/dev/null || true
+if [ "$(id -u)" = "0" ] && id quanttrade >/dev/null 2>&1; then
+    chown -R quanttrade:quanttrade /app/logs /app/data 2>/dev/null || true
     if [ -f /app/.env ]; then
-        if chown quantdinger:quantdinger /app/.env 2>/dev/null; then
+        if chown quanttrade:quanttrade /app/.env 2>/dev/null; then
             chmod 600 /app/.env 2>/dev/null || \
                 echo "[WARNING] Could not restrict /app/.env permissions to mode 600."
         else
@@ -121,7 +121,7 @@ if [ "$(id -u)" = "0" ] && id quantdinger >/dev/null 2>&1; then
             echo "[TIP] System settings will be read-only until /app/.env is writable by UID 10001."
         fi
     fi
-    exec gosu quantdinger "$@"
+    exec gosu quanttrade "$@"
 fi
 
 exec "$@"

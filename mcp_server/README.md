@@ -1,17 +1,17 @@
-# QuantDinger MCP Server
+# QuantTrade MCP Server
 
 The MCP server is a thin, tenant-scoped wrapper over `/api/agent/v1`. It exposes market data, chart-indicator authoring, Strategy API V2 deployment and backtesting, bounded job polling, runtime controls, and explicitly confirmed quick orders.
 
 ## Install and run
 
 ```bash
-pip install "quantdinger-mcp==0.4.0"
+pip install "quanttrade-mcp==0.4.0"
 export QUANTDINGER_BASE_URL=http://localhost:8888
 export QUANTDINGER_AGENT_TOKEN=qd_agent_xxx
-quantdinger-mcp
+quanttrade-mcp
 ```
 
-`pipx install quantdinger-mcp` and `uvx quantdinger-mcp` are also supported. Use `pip install -e ./mcp_server` only when developing from a repository checkout.
+`pipx install quanttrade-mcp` and `uvx quanttrade-mcp` are also supported. Use `pip install -e ./mcp_server` only when developing from a repository checkout.
 
 The default transport is `stdio`. Set `QUANTDINGER_MCP_TRANSPORT` to `sse` or `streamable-http` for a network transport. Optional limits include `QUANTDINGER_TIMEOUT_S`, `QUANTDINGER_MCP_JOB_STREAM_MAX_EVENTS`, `QUANTDINGER_MCP_JOB_STREAM_MAX_SECONDS`, and `QUANTDINGER_MCP_JOB_POLL_MAX_SECONDS`.
 
@@ -23,7 +23,7 @@ export QUANTDINGER_MCP_HOST=0.0.0.0
 export QUANTDINGER_MCP_PORT=7800
 export QUANTDINGER_MCP_PUBLIC_URL=https://mcp.example.com
 export QUANTDINGER_MCP_AUTH_TOKEN=replace-with-a-random-32-plus-character-secret
-quantdinger-mcp
+quanttrade-mcp
 ```
 
 Clients must send `Authorization: Bearer <QUANTDINGER_MCP_AUTH_TOKEN>` to `/mcp` or `/sse`. For a private ingress that already authenticates every request, `QUANTDINGER_MCP_ALLOW_INSECURE_HTTP=true` is an explicit escape hatch; never use it on a directly reachable public listener.

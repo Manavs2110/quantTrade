@@ -3,7 +3,7 @@ name: Publish backend image to GHCR
 # Build and publish the backend image to GitHub Container Registry, then
 # (for v* tags only) cut a GitHub Release with the auto-generated changelog.
 # The frontend image is built and released independently by the private
-# QuantDinger-Vue repo (see its release-frontend.yml).
+# QuantTrade-Vue repo (see its release-frontend.yml).
 #
 # Triggers:
 #   - push of a version tag matching `v*` (e.g. v5.0.1) → publishes
@@ -14,7 +14,7 @@ name: Publish backend image to GHCR
 # keeps the GitHub-hosted runner off the Aliyun mirror detour.
 #
 # First-time setup: after the first successful run, visit
-#   https://github.com/orgs/<owner>/packages/container/quantdinger-backend/settings
+#   https://github.com/orgs/<owner>/packages/container/quanttrade-backend/settings
 # and set package visibility to public if anonymous `docker pull` is desired.
 
 on:
@@ -58,7 +58,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/${{ github.repository_owner }}/quantdinger-backend
+          images: ghcr.io/${{ github.repository_owner }}/quanttrade-backend
           tags: |
             type=ref,event=tag
             type=semver,pattern={{version}}
@@ -112,7 +112,7 @@ jobs:
             **Docker image (multi-arch, amd64 + arm64):**
 
             ```bash
-            docker pull ghcr.io/${{ github.repository_owner }}/quantdinger-backend:${{ github.ref_name }}
+            docker pull ghcr.io/${{ github.repository_owner }}/quanttrade-backend:${{ github.ref_name }}
             ```
 
             Pin in `docker-compose.ghcr.yml` via `IMAGE_TAG=${{ github.ref_name }}` in a project-root `.env`.

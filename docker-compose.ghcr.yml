@@ -1,4 +1,4 @@
-# QuantDinger Docker Compose - GHCR prebuilt images (zero-repo deploy)
+# QuantTrade Docker Compose - GHCR prebuilt images (zero-repo deploy)
 #
 # Pulls backend, frontend, and mobile H5 images from GitHub Container Registry. The
 # repository does NOT need to be cloned - only this file (plus a backend.env
@@ -6,8 +6,8 @@
 #
 # Minimal install (Linux / macOS):
 #
-#   curl -O https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/docker-compose.ghcr.yml
-#   curl -o backend.env https://raw.githubusercontent.com/OpenByteInc/QuantDinger/main/backend_api_python/env.example
+#   curl -O https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/docker-compose.ghcr.yml
+#   curl -o backend.env https://raw.githubusercontent.com/OpenByteInc/QuantTrade/main/backend_api_python/env.example
 #   # Edit backend.env and set ADMIN_USER / ADMIN_PASSWORD before first start.
 #   docker compose -f docker-compose.ghcr.yml up -d
 #   # open http://localhost:8888  (web) or http://localhost:8889 (mobile H5)
@@ -26,9 +26,9 @@
 #   IMAGE_TAG       - unified tag for backend AND frontend  (optional; see per-side defaults below)
 #   BACKEND_TAG     - per-side override: pins backend only  (default: $IMAGE_TAG)
 #   FRONTEND_TAG    - per-side override: pins frontend only (default: $IMAGE_TAG)
-#   BACKEND_IMAGE   - backend image path  (default: ghcr.io/openbyteinc/quantdinger-backend)
-#   FRONTEND_IMAGE  - frontend image path (default: ghcr.io/openbyteinc/quantdinger-frontend)
-#   MOBILE_IMAGE    - mobile H5 image path (default: ghcr.io/openbyteinc/quantdinger-mobile)
+#   BACKEND_IMAGE   - backend image path  (default: ghcr.io/openbyteinc/quanttrade-backend)
+#   FRONTEND_IMAGE  - frontend image path (default: ghcr.io/openbyteinc/quanttrade-frontend)
+#   MOBILE_IMAGE    - mobile H5 image path (default: ghcr.io/openbyteinc/quanttrade-mobile)
 #   IMAGE_PREFIX    - postgres/redis registry prefix (e.g. docker.m.daocloud.io/library/)
 #
 # Normal use: set IMAGE_TAG once and both services move in lockstep.
@@ -51,12 +51,12 @@ x-backend-runtime: &backend-runtime
 services:
   postgres:
     image: ${POSTGRES_IMAGE:-${IMAGE_PREFIX:-}postgres:18.3-alpine}
-    container_name: quantdinger-db
+    container_name: quanttrade-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-quantdinger}
-      POSTGRES_USER: ${POSTGRES_USER:-quantdinger}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quantdinger123}
+      POSTGRES_DB: ${POSTGRES_DB:-quanttrade}
+      POSTGRES_USER: ${POSTGRES_USER:-quanttrade}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-quanttrade123}
       PGDATA: ${POSTGRES_PGDATA:-/var/lib/postgresql/18/docker}
       TZ: ${TZ:-Asia/Shanghai}
     command:
@@ -70,16 +70,16 @@ services:
     ports:
       - "${DB_PORT:-127.0.0.1:5432}:5432"
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-quantdinger} -d ${POSTGRES_DB:-quantdinger}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-quanttrade} -d ${POSTGRES_DB:-quanttrade}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
   redis:
     image: ${REDIS_IMAGE:-${IMAGE_PREFIX:-}redis:8-alpine}
-    container_name: quantdinger-redis
+    container_name: quanttrade-redis
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-}
@@ -92,7 +92,7 @@ services:
     ports:
       - "${REDIS_PORT:-127.0.0.1:6379}:6379"
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD-SHELL", "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping; else redis-cli ping; fi"]
       interval: 10s
@@ -101,7 +101,7 @@ services:
 
   redis-jobs:
     image: ${REDIS_IMAGE:-${IMAGE_PREFIX:-}redis:8-alpine}
-    container_name: quantdinger-redis-jobs
+    container_name: quanttrade-redis-jobs
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${CELERY_REDIS_PASSWORD:-}
@@ -114,7 +114,7 @@ services:
     volumes:
       - celery_redis_data:/data
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD-SHELL", "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping; else redis-cli ping; fi"]
       interval: 10s
@@ -123,9 +123,9 @@ services:
 
   migration:
     <<: *backend-runtime
-    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-migration
+    container_name: quanttrade-migration
     restart: "no"
     command: ["python", "-m", "app.commands.migrate"]
     depends_on:
@@ -136,19 +136,19 @@ services:
       - backend_data:/app/data
       - ./backend.env:/app/.env
     environment:
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}
       - DB_TYPE=postgresql
       - DB_POOL_MIN=1
       - DB_POOL_MAX=2
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
   backend:
     <<: *backend-runtime
     # Tag resolution: BACKEND_TAG > IMAGE_TAG > latest. See header comment.
-    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-backend
+    container_name: quanttrade-backend
     restart: unless-stopped
     ulimits:
       nofile:
@@ -179,16 +179,16 @@ services:
       - PYTHON_API_PORT=5000
       - GIT_TAG=${GIT_TAG:-${BACKEND_TAG:-${IMAGE_TAG:-}}}
       - TZ=${TZ:-Asia/Shanghai}
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}
       - DB_TYPE=postgresql
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
-      - REDIS_CACHE_NAMESPACE=${REDIS_CACHE_NAMESPACE:-quantdinger:cache:v1}
+      - REDIS_CACHE_NAMESPACE=${REDIS_CACHE_NAMESPACE:-quanttrade:cache:v1}
       - CACHE_ENABLED=true
       - QD_PROCESS_ROLE=api
       - LOG_FORMAT=${LOG_FORMAT:-json}
-      - PROMETHEUS_MULTIPROC_DIR=/tmp/quantdinger-prometheus
+      - PROMETHEUS_MULTIPROC_DIR=/tmp/quanttrade-prometheus
       - STRATEGY_COMMANDS_ENABLED=true
       - CELERY_TASKS_ENABLED=true
       - CELERY_REDIS_HOST=redis-jobs
@@ -212,7 +212,7 @@ services:
       - ALLOW_LOCAL_DESKTOP_BROKERS=${ALLOW_LOCAL_DESKTOP_BROKERS:-true}
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:8888,http://localhost:8889}
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
       interval: 30s
@@ -221,9 +221,9 @@ services:
 
   trading-worker:
     <<: *backend-runtime
-    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-trading-worker
+    container_name: quanttrade-trading-worker
     restart: unless-stopped
     command: ["python", "-m", "app.commands.trading_worker"]
     depends_on:
@@ -241,18 +241,18 @@ services:
       - QD_PROCESS_ROLE=trading
       - LOG_FORMAT=${LOG_FORMAT:-json}
       - STRATEGY_COMMANDS_ENABLED=false
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
-      - REDIS_CACHE_NAMESPACE=${REDIS_CACHE_NAMESPACE:-quantdinger:cache:v1}
+      - REDIS_CACHE_NAMESPACE=${REDIS_CACHE_NAMESPACE:-quanttrade:cache:v1}
       - CACHE_ENABLED=true
       - DB_POOL_MIN=${WORKER_DB_POOL_MIN:-2}
       - DB_POOL_MAX=${WORKER_DB_POOL_MAX:-12}
       - SKIP_AUTO_MIGRATE=true
       - ALLOW_LOCAL_DESKTOP_BROKERS=${ALLOW_LOCAL_DESKTOP_BROKERS:-true}
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD", "python", "-m", "app.commands.worker_health", "trading"]
       interval: 15s
@@ -262,9 +262,9 @@ services:
 
   scheduler-worker:
     <<: *backend-runtime
-    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-scheduler-worker
+    container_name: quanttrade-scheduler-worker
     restart: unless-stopped
     command: ["python", "-m", "app.commands.scheduler"]
     depends_on:
@@ -281,17 +281,17 @@ services:
     environment:
       - QD_PROCESS_ROLE=scheduler
       - LOG_FORMAT=${LOG_FORMAT:-json}
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
-      - REDIS_CACHE_NAMESPACE=${REDIS_CACHE_NAMESPACE:-quantdinger:cache:v1}
+      - REDIS_CACHE_NAMESPACE=${REDIS_CACHE_NAMESPACE:-quanttrade:cache:v1}
       - CACHE_ENABLED=true
       - DB_POOL_MIN=${WORKER_DB_POOL_MIN:-2}
       - DB_POOL_MAX=${WORKER_DB_POOL_MAX:-12}
       - SKIP_AUTO_MIGRATE=true
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD", "python", "-m", "app.commands.worker_health", "scheduler"]
       interval: 15s
@@ -301,9 +301,9 @@ services:
 
   celery-worker:
     <<: *backend-runtime
-    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-celery-worker
+    container_name: quanttrade-celery-worker
     restart: unless-stopped
     command: ["celery", "-A", "app.celery_app:celery_app", "worker", "--loglevel=INFO", "-Q", "jobs,ai,maintenance", "--concurrency=${CELERY_CONCURRENCY:-2}"]
     depends_on:
@@ -328,14 +328,14 @@ services:
       - CELERY_RESULT_DB=1
       - CELERY_BROKER_URL=${CELERY_BROKER_URL:-}
       - CELERY_RESULT_BACKEND=${CELERY_RESULT_BACKEND:-}
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - DB_POOL_MIN=${WORKER_DB_POOL_MIN:-2}
       - DB_POOL_MAX=${WORKER_DB_POOL_MAX:-12}
       - SKIP_AUTO_MIGRATE=true
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD", "python", "-m", "app.commands.worker_health", "celery"]
       interval: 15s
@@ -345,9 +345,9 @@ services:
 
   celery-beat:
     <<: *backend-runtime
-    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${BACKEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-backend}:${BACKEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-celery-beat
+    container_name: quanttrade-celery-beat
     restart: unless-stopped
     command: ["celery", "-A", "app.celery_app:celery_app", "beat", "--loglevel=INFO", "--schedule=/app/data/celerybeat-schedule"]
     depends_on:
@@ -371,14 +371,14 @@ services:
       - CELERY_RESULT_DB=1
       - CELERY_BROKER_URL=${CELERY_BROKER_URL:-}
       - CELERY_RESULT_BACKEND=${CELERY_RESULT_BACKEND:-}
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - DB_POOL_MIN=${WORKER_DB_POOL_MIN:-2}
       - DB_POOL_MAX=${WORKER_DB_POOL_MAX:-12}
       - SKIP_AUTO_MIGRATE=true
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD-SHELL", "kill -0 1"]
       interval: 30s
@@ -387,9 +387,9 @@ services:
 
   frontend:
     # Tag resolution: FRONTEND_TAG > IMAGE_TAG > latest. See header comment.
-    image: ${FRONTEND_IMAGE:-ghcr.io/openbyteinc/quantdinger-frontend}:${FRONTEND_TAG:-${IMAGE_TAG:-latest}}
+    image: ${FRONTEND_IMAGE:-ghcr.io/openbyteinc/quanttrade-frontend}:${FRONTEND_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-frontend
+    container_name: quanttrade-frontend
     restart: unless-stopped
     ports:
       - "${FRONTEND_HOST:-127.0.0.1}:${FRONTEND_PORT:-8888}:80"
@@ -398,7 +398,7 @@ services:
     depends_on:
       - backend
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost/health"]
       interval: 30s
@@ -407,9 +407,9 @@ services:
 
   mobile:
     # Tag resolution: MOBILE_TAG > IMAGE_TAG > latest. See header comment.
-    image: ${MOBILE_IMAGE:-ghcr.io/openbyteinc/quantdinger-mobile}:${MOBILE_TAG:-${IMAGE_TAG:-latest}}
+    image: ${MOBILE_IMAGE:-ghcr.io/openbyteinc/quanttrade-mobile}:${MOBILE_TAG:-${IMAGE_TAG:-latest}}
     pull_policy: always
-    container_name: quantdinger-mobile
+    container_name: quanttrade-mobile
     restart: unless-stopped
     ports:
       - "${MOBILE_HOST:-127.0.0.1}:${MOBILE_PORT:-8889}:80"
@@ -418,7 +418,7 @@ services:
     depends_on:
       - backend
     networks:
-      - quantdinger-network
+      - quanttrade-network
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost/health"]
       interval: 30s
@@ -436,5 +436,5 @@ volumes:
     driver: local
 
 networks:
-  quantdinger-network:
+  quanttrade-network:
     driver: bridge

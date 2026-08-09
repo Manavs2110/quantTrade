@@ -1,4 +1,4 @@
-# QuantDinger chart-only indicator example.
+# QuantTrade chart-only indicator example.
 # Paste into Indicator IDE. This file does not backtest or trade.
 
 # @param fast_len int 12 Fast EMA period

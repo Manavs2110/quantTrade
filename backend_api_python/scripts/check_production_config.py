@@ -9,10 +9,10 @@ from pathlib import Path
 
 
 UNSAFE_VALUES = {
-    "SECRET_KEY": {"", "quantdinger-secret-key-change-me"},
+    "SECRET_KEY": {"", "quanttrade-secret-key-change-me"},
     "CREDENTIAL_ENCRYPTION_KEY": {""},
     "ADMIN_PASSWORD": {"", "123456", "admin", "password"},
-    "POSTGRES_PASSWORD": {"", "quantdinger123", "postgres", "password"},
+    "POSTGRES_PASSWORD": {"", "quanttrade123", "postgres", "password"},
     "GRAFANA_ADMIN_PASSWORD": {"", "change-me-before-production", "admin", "password"},
 }
 

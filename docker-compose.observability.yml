@@ -12,7 +12,7 @@ services:
   prometheus:
     <<: *monitor-runtime
     image: prom/prometheus:v3.12.0-distroless
-    container_name: quantdinger-prometheus
+    container_name: quanttrade-prometheus
     restart: unless-stopped
     command:
       - --config.file=/etc/prometheus/prometheus.yml
@@ -31,12 +31,12 @@ services:
       alertmanager:
         condition: service_started
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
   alertmanager:
     <<: *monitor-runtime
     image: prom/alertmanager:v0.32.1
-    container_name: quantdinger-alertmanager
+    container_name: quanttrade-alertmanager
     restart: unless-stopped
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
@@ -47,12 +47,12 @@ services:
     ports:
       - "${ALERTMANAGER_PORT:-127.0.0.1:9093}:9093"
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
   grafana:
     <<: *monitor-runtime
     image: grafana/grafana:13.0.2
-    container_name: quantdinger-grafana
+    container_name: quanttrade-grafana
     restart: unless-stopped
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
@@ -69,25 +69,25 @@ services:
       prometheus:
         condition: service_started
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
   postgres-exporter:
     <<: *monitor-runtime
     image: prometheuscommunity/postgres-exporter:v0.19.1
-    container_name: quantdinger-postgres-exporter
+    container_name: quanttrade-postgres-exporter
     restart: unless-stopped
     environment:
-      DATA_SOURCE_NAME: postgresql://${POSTGRES_USER:-quantdinger}:${POSTGRES_PASSWORD:-quantdinger123}@postgres:5432/${POSTGRES_DB:-quantdinger}?sslmode=disable
+      DATA_SOURCE_NAME: postgresql://${POSTGRES_USER:-quanttrade}:${POSTGRES_PASSWORD:-quanttrade123}@postgres:5432/${POSTGRES_DB:-quanttrade}?sslmode=disable
     depends_on:
       postgres:
         condition: service_healthy
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
   redis-cache-exporter:
     <<: *monitor-runtime
     image: oliver006/redis_exporter:v1.84.0
-    container_name: quantdinger-redis-cache-exporter
+    container_name: quanttrade-redis-cache-exporter
     restart: unless-stopped
     environment:
       REDIS_ADDR: redis://redis:6379
@@ -96,12 +96,12 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
   redis-jobs-exporter:
     <<: *monitor-runtime
     image: oliver006/redis_exporter:v1.84.0
-    container_name: quantdinger-redis-jobs-exporter
+    container_name: quanttrade-redis-jobs-exporter
     restart: unless-stopped
     environment:
       REDIS_ADDR: redis://redis-jobs:6379
@@ -110,7 +110,7 @@ services:
       redis-jobs:
         condition: service_healthy
     networks:
-      - quantdinger-network
+      - quanttrade-network
 
 volumes:
   prometheus_data:

@@ -31,7 +31,7 @@ def _execute(kind: str, payload: dict, on_progress):
     raise ValueError(f"Unsupported durable agent job kind: {kind}")
 
 
-@celery_app.task(name="quantdinger.tasks.agent_job", acks_late=True)
+@celery_app.task(name="quanttrade.tasks.agent_job", acks_late=True)
 def execute_agent_job(job_id: str) -> None:
     from app.utils import agent_jobs
 

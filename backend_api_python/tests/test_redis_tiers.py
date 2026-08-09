@@ -34,7 +34,7 @@ def test_explicit_redis_urls_take_precedence(monkeypatch):
 
 def test_cache_key_has_versioned_namespace(monkeypatch):
     monkeypatch.delenv("REDIS_CACHE_NAMESPACE", raising=False)
-    assert cache_key("market:BTCUSDT") == "quantdinger:cache:v1:market:BTCUSDT"
+    assert cache_key("market:BTCUSDT") == "quanttrade:cache:v1:market:BTCUSDT"
 
     monkeypatch.setenv("REDIS_CACHE_NAMESPACE", "tenant-a:v2")
     assert cache_key("market:BTCUSDT") == "tenant-a:v2:market:BTCUSDT"

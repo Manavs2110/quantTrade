@@ -15,15 +15,15 @@ pytest.importorskip("mcp")
 def fresh_module(monkeypatch):
     monkeypatch.setenv("QUANTDINGER_BASE_URL", "http://localhost:8888")
     monkeypatch.setenv("QUANTDINGER_AGENT_TOKEN", "qd_agent_test_token")
-    sys.modules.pop("quantdinger_mcp.server", None)
-    sys.modules.pop("quantdinger_mcp.security", None)
+    sys.modules.pop("quanttrade_mcp.server", None)
+    sys.modules.pop("quanttrade_mcp.security", None)
     import os
     src_dir = os.path.normpath(
         os.path.join(os.path.dirname(__file__), "..", "src")
     )
     if src_dir not in sys.path:
         sys.path.insert(0, src_dir)
-    return importlib.import_module("quantdinger_mcp.server")
+    return importlib.import_module("quanttrade_mcp.server")
 
 
 def test_mcp_tool_registry_complete(fresh_module):
@@ -46,7 +46,7 @@ def test_strategy_authoring_contract_uses_agent_gateway(monkeypatch, fresh_modul
 
 
 def test_package_version_matches_pyproject():
-    from quantdinger_mcp import __version__
+    from quanttrade_mcp import __version__
 
     root = Path(__file__).resolve().parents[1]
     project = (root / "pyproject.toml").read_text(encoding="utf-8")
@@ -56,7 +56,7 @@ def test_package_version_matches_pyproject():
 
 
 def test_protocol_server_version_matches_package(fresh_module):
-    from quantdinger_mcp import __version__
+    from quanttrade_mcp import __version__
 
     assert fresh_module.mcp._mcp_server.version == __version__
 
@@ -136,7 +136,7 @@ def test_place_quick_order_requires_confirmation(fresh_module):
 
 
 def test_indicator_code_size_rejected_in_mcp(monkeypatch, fresh_module):
-    from quantdinger_mcp import security as sec
+    from quanttrade_mcp import security as sec
 
     huge = "x" * (sec.MAX_INDICATOR_CODE_BYTES + 1)
     with pytest.raises(ValueError, match="KiB"):
@@ -213,7 +213,7 @@ def test_source_restore_and_paper_cancel_require_confirmation(fresh_module):
 
 
 def test_parse_sse_chunk():
-    from quantdinger_mcp.security import parse_sse_chunk
+    from quanttrade_mcp.security import parse_sse_chunk
 
     text = (
         'event: snapshot\n'
@@ -228,7 +228,7 @@ def test_parse_sse_chunk():
 
 
 def test_redaction_handles_camel_case_and_deep_values():
-    from quantdinger_mcp.security import redact_secrets
+    from quanttrade_mcp.security import redact_secrets
 
     assert redact_secrets({"clientSecret": "hidden"})["clientSecret"] == "***"
     deep = {"a": {"b": {"c": {"d": {"e": {"f": {"g": {"value": "hidden"}}}}}}}}

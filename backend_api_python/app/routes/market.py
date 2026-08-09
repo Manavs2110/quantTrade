@@ -39,7 +39,7 @@ def _ensure_watchlist_table():
 def get_public_config():
     """
     Public config for frontend (local mode).
-    Mirrors the old PHP `/addons/quantdinger/index/getConfig` shape.
+    Mirrors the old PHP `/addons/quanttrade/index/getConfig` shape.
     """
     try:
         cfg = load_addon_config()
@@ -150,7 +150,7 @@ def get_menu_footer_config():
             'user_agreement': '',
             'privacy_policy': ''
         },
-            'copyright': '(c) 2025-2026 QuantDinger'
+            'copyright': '(c) 2025-2026 QuantTrade'
     }
     return jsonify({'code': 1, 'msg': 'success', 'data': data})
 

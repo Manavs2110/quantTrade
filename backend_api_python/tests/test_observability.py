@@ -29,9 +29,9 @@ def test_prometheus_metrics_endpoint(client):
     assert response.status_code == 200
     assert response.mimetype == "text/plain"
     body = response.get_data(as_text=True)
-    assert "quantdinger_build_info" in body
-    assert "quantdinger_http_requests_total" in body
-    assert "quantdinger_workers_healthy" in body
+    assert "quanttrade_build_info" in body
+    assert "quanttrade_http_requests_total" in body
+    assert "quanttrade_workers_healthy" in body
 
 
 def test_json_formatter_includes_runtime_context(monkeypatch):

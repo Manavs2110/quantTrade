@@ -1,9 +1,9 @@
-# QuantDinger 指标开发指南
+# QuantTrade 指标开发指南
 
-> 适用范围：当前 QuantDinger 图表指标契约
+> 适用范围：当前 QuantTrade 图表指标契约
 > 面向读者：第一次编写指标的用户、从 Pine/通达信公式迁移的开发者，以及需要审查 AI 生成代码的维护者
 
-QuantDinger 指标是运行在指标编辑器中的 Python 图表程序。它读取当前图表的 K 线数据，计算序列，并通过 <code>output</code> 返回曲线、标记和稀疏图层。
+QuantTrade 指标是运行在指标编辑器中的 Python 图表程序。它读取当前图表的 K 线数据，计算序列，并通过 <code>output</code> 返回曲线、标记和稀疏图层。
 
 最重要的边界是：**指标只负责看图，不负责交易执行。**
 

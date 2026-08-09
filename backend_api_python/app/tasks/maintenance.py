@@ -12,7 +12,7 @@ def _enabled(name: str, default: str = "true") -> bool:
     return os.getenv(name, default).strip().lower() in {"1", "true", "yes", "on"}
 
 
-@celery_app.task(name="quantdinger.tasks.worker_heartbeat")
+@celery_app.task(name="quanttrade.tasks.worker_heartbeat")
 def record_worker_heartbeat() -> None:
     from app.services.strategy_command_repository import StrategyCommandRepository
 
@@ -23,7 +23,7 @@ def record_worker_heartbeat() -> None:
     )
 
 
-@celery_app.task(name="quantdinger.tasks.cleanup_runtime_metadata")
+@celery_app.task(name="quanttrade.tasks.cleanup_runtime_metadata")
 def cleanup_runtime_metadata() -> dict:
     from app.services.strategy_command_repository import StrategyCommandRepository
 
@@ -35,7 +35,7 @@ def cleanup_runtime_metadata() -> dict:
 
 @celery_app.task(
     bind=True,
-    name="quantdinger.tasks.reflection",
+    name="quanttrade.tasks.reflection",
     autoretry_for=(Exception,),
     retry_backoff=True,
     retry_jitter=True,
@@ -52,7 +52,7 @@ def run_reflection(self):
 
 @celery_app.task(
     bind=True,
-    name="quantdinger.tasks.ai_calibration",
+    name="quanttrade.tasks.ai_calibration",
     autoretry_for=(Exception,),
     retry_backoff=True,
     retry_jitter=True,
@@ -83,7 +83,7 @@ def run_ai_calibration(self):
 
 @celery_app.task(
     bind=True,
-    name="quantdinger.tasks.market_catalog_sync",
+    name="quanttrade.tasks.market_catalog_sync",
     autoretry_for=(Exception,),
     retry_backoff=True,
     retry_jitter=True,

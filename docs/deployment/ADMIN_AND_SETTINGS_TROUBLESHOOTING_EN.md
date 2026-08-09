@@ -8,12 +8,12 @@ For general installation problems, see
 
 ## Initial Administrator Behavior
 
-On an empty database, QuantDinger creates the initial administrator from
+On an empty database, QuantTrade creates the initial administrator from
 `ADMIN_USER`, `ADMIN_PASSWORD`, and optional `ADMIN_EMAIL`. The password is
 stored as a password hash (bcrypt in the standard image), never as plaintext.
 
 For backward compatibility, a manual Docker deployment that leaves the example
-administrator values unchanged can still sign in with `quantdinger` / `123456`.
+administrator values unchanged can still sign in with `quanttrade` / `123456`.
 Do not expose this credential to the internet. Set a non-default password before
 the first start or change it immediately after the first login. The one-command
 installer rejects `123456` as the selected password.
@@ -22,12 +22,12 @@ An existing PostgreSQL volume is persistent user data. Changing `ADMIN_USER` or
 `ADMIN_PASSWORD` does not unconditionally replace existing accounts. Automatic
 legacy migration occurs only when all of the following are true:
 
-- the first active administrator still uses username `quantdinger` and password
+- the first active administrator still uses username `quanttrade` and password
   `123456`;
 - a valid, non-default administrator username and password are configured;
 - the requested username is not already used by another account.
 
-QuantDinger never overwrites an administrator whose password has already been
+QuantTrade never overwrites an administrator whose password has already been
 changed. If another account already uses the requested username, migration stops
 instead of promoting or merging that account.
 

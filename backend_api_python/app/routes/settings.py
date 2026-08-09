@@ -90,14 +90,14 @@ CONFIG_SCHEMA = {
                 'key': 'BRAND_APP_NAME',
                 'label': 'App Name',
                 'type': 'text',
-                'default': 'QuantDinger',
+                'default': 'QuantTrade',
                 'description': 'Product name shown in the browser tab title and footer copyright.'
             },
             {
                 'key': 'BRAND_COPYRIGHT',
                 'label': 'Footer Copyright',
                 'type': 'text',
-                'default': '© 2025-2026 QuantDinger. All rights reserved.',
+                'default': '© 2025-2026 QuantTrade. All rights reserved.',
                 'description': 'Plain-text copyright line shown at the bottom of every page.'
             },
             {
@@ -140,28 +140,28 @@ CONFIG_SCHEMA = {
                 'key': 'BRAND_CONTACT_EMAIL',
                 'label': 'Support Email',
                 'type': 'text',
-                'default': 'support@quantdinger.com',
+                'default': 'support@quanttrade.com',
                 'description': 'Public support email shown in the sidebar footer (mailto:).'
             },
             {
                 'key': 'BRAND_CONTACT_SUPPORT_URL',
                 'label': 'Support / Help URL',
                 'type': 'text',
-                'default': 'https://t.me/quantdinger',
+                'default': 'https://t.me/quanttrade',
                 'description': 'Link target for the "Support" footer item (Telegram group, ticket portal, etc.).'
             },
             {
                 'key': 'BRAND_CONTACT_LIVE_CHAT_URL',
                 'label': 'Live Chat URL',
                 'type': 'text',
-                'default': 'https://t.me/quantdinger',
+                'default': 'https://t.me/quanttrade',
                 'description': 'Link target for the "Live Chat" footer item.'
             },
             {
                 'key': 'BRAND_CONTACT_FEATURE_REQUEST_URL',
                 'label': 'Feature Request URL',
                 'type': 'text',
-                'default': 'https://github.com/OpenByteInc/QuantDinger/issues',
+                'default': 'https://github.com/OpenByteInc/QuantTrade/issues',
                 'description': 'Where to send users who want to file an issue or feature request.'
             },
         ]
@@ -276,7 +276,7 @@ CONFIG_SCHEMA = {
                 'key': 'ADMIN_USER',
                 'label': 'Admin Username',
                 'type': 'text',
-                'default': 'quantdinger',
+                'default': 'quanttrade',
                 'description': 'Administrator login username'
             },
             {
@@ -392,10 +392,10 @@ CONFIG_SCHEMA = {
                 'key': 'GOOGLE_MODEL',
                 'label': 'Gemini Model',
                 'type': 'text',
-                'default': 'gemini-1.5-flash',
+                'default': 'gemini-2.0-flash',
                 'link': 'https://ai.google.dev/gemini-api/docs/models',
                 'link_text': 'settings.link.viewModels',
-                'description': 'Model: gemini-1.5-flash, gemini-1.5-pro, gemini-2.0-flash-exp',
+                'description': 'Model: gemini-2.0-flash, gemini-1.5-pro',
                 'group': 'google'
             },
             # DeepSeek
@@ -891,7 +891,7 @@ CONFIG_SCHEMA = {
                 'type': 'select',
                 'options': ['tavily', 'searxng', 'gdelt', 'serpapi', 'google', 'bing', 'duckduckgo', 'none'],
                 'default': 'tavily',
-                'description': 'Primary news/web search provider used by AI analysis. QuantDinger falls back to configured providers, then GDELT and DuckDuckGo when available'
+                'description': 'Primary news/web search provider used by AI analysis. QuantTrade falls back to configured providers, then GDELT and DuckDuckGo when available'
             },
             {
                 'key': 'SEARCH_MAX_RESULTS',
@@ -1291,7 +1291,7 @@ CONFIG_SCHEMA = {
                 'label': 'Extra OAuth Redirect Targets',
                 'type': 'text',
                 'required': False,
-                'description': 'Comma-separated scheme+host (+ optional port) of additional frontends allowed as OAuth post-login redirect targets, e.g. https://m.quantdinger.com,https://app.quantdinger.com. FRONTEND_URL is always allowed implicitly.'
+                'description': 'Comma-separated scheme+host (+ optional port) of additional frontends allowed as OAuth post-login redirect targets, e.g. https://m.quanttrade.com,https://app.quanttrade.com. FRONTEND_URL is always allowed implicitly.'
             },
             {
                 'key': 'OAUTH_STATE_TTL_MINUTES',
@@ -1743,7 +1743,7 @@ def get_brand_config():
     label entirely from backend ENV vars so operators can rebrand a deployment
     by editing ``.env`` (or the Settings page) — no frontend rebuild required.
 
-    Empty ENV values fall back to the bundled QuantDinger defaults so a fresh
+    Empty ENV values fall back to the bundled QuantTrade defaults so a fresh
     install still ships with working links instead of blanks.
     """
     return jsonify({
@@ -1862,9 +1862,9 @@ def save_settings():
                 if not admin_username:
                     try:
                         from app.config.settings import Config
-                        admin_username = str(Config.ADMIN_USER or 'quantdinger')
+                        admin_username = str(Config.ADMIN_USER or 'quanttrade')
                     except Exception:
-                        admin_username = 'quantdinger'
+                        admin_username = 'quanttrade'
 
                 admin_user = user_service.get_user_by_username(admin_username)
                 if not admin_user:
