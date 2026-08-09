@@ -1,12 +1,7 @@
 <div align="center">
-  <a href="https://github.com/OpenByteInc/QuantTrade">
-    <img src="screenshots/logo.jpg" alt="QuantTrade 标志" width="180" height="180">
-  </a>
-
   <h1>QuantTrade</h1>
   <p><strong>开源AI自动化交易系统</strong></p>
   <p>将交易想法转化为 Python 策略、回测、模拟盘、实盘执行和监控——全部运行在一套可自托管系统中。</p>
-  <p><strong>QuantTrade 是 Open Byte Inc 的产品。</strong></p>
   <p><em>AI 研究 → 策略代码 → 回测 → 模拟盘/实盘执行 → 监控</em></p>
 
   <p>
@@ -17,23 +12,6 @@
     <a href="api/README.md"><strong>API</strong></a>
     ·
     <a href="agent/README.md"><strong>AI Agent 与 MCP</strong></a>
-  </p>
-
-  <p>
-    <a href="https://ai.quanttrade.com"><strong>在线应用</strong></a>
-    ·
-    <a href="https://www.quanttrade.com"><strong>官方网站</strong></a>
-    ·
-    <a href="https://www.youtube.com/watch?v=tNAZ9uMiUUw"><strong>视频演示</strong></a>
-    ·
-    <a href="mailto:support@quanttrade.com"><strong>官方支持邮箱</strong></a>
-  </p>
-
-  <p>
-    <a href="https://t.me/quanttrade"><img src="https://img.shields.io/badge/Telegram-加入群组-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
-    <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-服务器-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord"></a>
-    <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-%40quanttrade-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
-    <a href="https://x.com/QuantTrade_EN"><img src="badges/x-quanttrade.svg" alt="X @QuantTrade_EN"></a>
   </p>
 
   <p>
@@ -501,69 +479,3 @@ QuantTrade 仅用于**合法的研究、教育和合规交易场景**，不得�
 本软件依照适用许可证提供，使用风险由部署者和使用者自行承担。在法律允许的最大范围内，
 项目维护者和贡献者不对因使用或误用本软件产生的交易亏损、数据丢失、服务中断、第三方服务故障、
 安全事件或监管后果承担责任。
-
-## 社区与支持
-
-<p>
-  <a href="https://t.me/quanttrade"><img src="badges/telegram-group.svg" alt="Telegram"></a>
-  <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-服务器-5865F2?style=for-the-badge&logo=discord" alt="Discord"></a>
-  <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-频道-FF0000?style=for-the-badge&logo=youtube" alt="YouTube"></a>
-  <a href="https://x.com/QuantTrade_EN"><img src="https://img.shields.io/badge/X-关注-000000?style=for-the-badge&logo=x" alt="X"></a>
-</p>
-
-- [官方网站](https://www.quanttrade.com)
-- [贡献指南](../CONTRIBUTING.md)
-- [贡献者名单](../CONTRIBUTORS.md)
-- [问题反馈或功能建议](https://github.com/OpenByteInc/QuantTrade/issues)
-- 邮箱：[support@quanttrade.com](mailto:support@quanttrade.com)
-
-## 赞助商
-
-衷心感谢以下赞助商对 QuantTrade 持续开发和开源社区的支持：
-
-- [AtlasCloud](https://www.atlascloud.ai/)
-
-## 支持项目
-
-如果 QuantTrade 对你有帮助，欢迎点一个 GitHub Star、参与贡献或通过打赏支持持续开发与基础设施费用。
-
-加密货币打赏地址：
-
-```text
-0x96fa4962181bea077f8c7240efe46afbe73641a7
-```
-
-链上转账不可撤销。发送前请与项目维护者确认地址和目标网络。
-
-## 鸣谢
-
-QuantTrade 建立在优秀的开源生态之上，特别感谢以下项目的维护者和贡献者：
-
-- [Flask](https://flask.palletsprojects.com/)
-- [Gunicorn](https://gunicorn.org/)
-- [Celery](https://docs.celeryq.dev/)
-- [PostgreSQL](https://www.postgresql.org/)
-- [Redis](https://redis.io/)
-- [Pandas](https://pandas.pydata.org/)
-- [NumPy](https://numpy.org/)
-- [CCXT](https://github.com/ccxt/ccxt)
-- [yfinance](https://github.com/ranaroussi/yfinance)
-- [AkShare](https://github.com/akfamily/akshare)
-- [Vue.js](https://vuejs.org/)
-- [Ant Design Vue](https://antdv.com/)
-- [KLineCharts](https://github.com/klinecharts/KLineChart)
-- [ECharts](https://echarts.apache.org/)
-- [Capacitor](https://capacitorjs.com/)
-- [bip-utils](https://github.com/ebellocchia/bip_utils)
-- [Prometheus](https://prometheus.io/)
-- [Grafana](https://grafana.com/)
-
-## P.S.——关于名字
-
-**QuantTrade** 是向物理学家
-**[薛定谔（Erwin Schrödinger）](https://zh.wikipedia.org/wiki/%E5%9F%83%E5%B0%94%E6%B8%A9%C2%B7%E8%96%9B%E5%AE%9A%E8%B0%94)**
-的一份小小致敬——名字里的“-dinger”，正是“Schrödinger”的尾巴。盒子里的猫是一个思想实验；
-每一条尚未下单的策略，都是它的小型版本——在订单真正成交之前，既盈利也亏损。
-回测打开盒子，实盘交易让波函数坍缩。请谨慎交易。
-
-<p align="center"><sub>如果 QuantTrade 对你有帮助，欢迎点一个 GitHub Star。</sub></p>

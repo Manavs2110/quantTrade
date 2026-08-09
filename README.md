@@ -1,12 +1,7 @@
 <div align="center">
-  <a href="https://github.com/OpenByteInc/QuantTrade">
-    <img src="docs/screenshots/logo.jpg" alt="QuantTrade logo" width="180" height="180">
-  </a>
-
   <h1>QuantTrade</h1>
   <p><strong>Open-source AI Trading OS</strong></p>
   <p>Turn trading ideas into Python strategies, backtests, paper trading, live execution, and monitoring — all in one self-hosted stack.</p>
-  <p><strong>QuantTrade is a product of Open Byte Inc.</strong></p>
   <p><em>AI research → Strategy code → Backtest → Paper/Live execution → Monitoring</em></p>
 
   <p>
@@ -17,23 +12,6 @@
     <a href="docs/api/README.md"><strong>API</strong></a>
     ·
     <a href="docs/agent/README.md"><strong>AI Agents & MCP</strong></a>
-  </p>
-
-  <p>
-    <a href="https://ai.quanttrade.com"><strong>Live App</strong></a>
-    ·
-    <a href="https://www.quanttrade.com"><strong>Website</strong></a>
-    ·
-    <a href="https://www.youtube.com/watch?v=tNAZ9uMiUUw"><strong>Video Demo</strong></a>
-    ·
-    <a href="mailto:support@quanttrade.com"><strong>Official Support Email</strong></a>
-  </p>
-
-  <p>
-    <a href="https://t.me/quanttrade"><img src="https://img.shields.io/badge/Telegram-Join-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
-    <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-Server-5865F2?style=flat-square&logo=discord&logoColor=white" alt="Discord"></a>
-    <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-%40quanttrade-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"></a>
-    <a href="https://x.com/QuantTrade_EN"><img src="docs/badges/x-quanttrade.svg" alt="X @QuantTrade_EN"></a>
   </p>
 
   <p>
@@ -524,45 +502,10 @@ before opening a pull request. Keep routes thin, preserve API compatibility,
 place long-running behavior in the correct process, and include focused tests
 for high-risk changes.
 
-## Exchange partner links
-
-These are referral links. QuantTrade may receive a commission or trading-fee
-rebate when a user registers through one of them. This does not add a separate
-charge to the user; eligibility and terms are controlled by each venue and may
-change. Always verify the destination domain before creating an account.
-
-The same links are available in the application under **Profile → Open account**
-and **Broker Accounts → Open account**.
-
-| Exchange | Signup link |
-| --- | --- |
-| Binance | [Register](https://www.bsmkweb.cc/register?ref=QUANTDINGER) |
-| Bitget | [Register](https://partner.hdmune.cn/bg/7r4xz8kd) |
-| Bybit | [Register](https://partner.bybit.com/b/DINGER) |
-| OKX | [Register](https://www.xqmnobxky.com/join/QUANTDINGER) |
-| Gate.io | [Register](https://www.gateport.business/share/DINGER) |
-| HTX | [Register](https://www.htx.com/invite/zh-cn/1f?invite_code=dinger) |
-
 ## License and commercial terms
 
 - Backend source code is licensed under [Apache License 2.0](LICENSE).
-- QuantTrade is a product of **Open Byte Inc**. The name, logo, product
-  identity, and commercial licensing are managed separately from the code license.
-- Web frontend source is published in
-  [QuantTrade Frontend](https://github.com/OpenByteInc/QuantTrade-Vue) under
-  its own source-available license.
-- Mobile H5 and native client source is published in
-  [QuantTrade Mobile](https://github.com/OpenByteInc/QuantTrade-Mobile) under
-  its own source-available license.
-- Trademark, branding, attribution, and watermark use is governed by
-  [TRADEMARKS.md](TRADEMARKS.md). Apache 2.0 does not grant trademark rights.
-
-For commercial licensing, frontend source access, branding authorization, or
-deployment support:
-
-- Website: [quanttrade.com](https://www.quanttrade.com)
-- Telegram: [t.me/worldinbroker](https://t.me/worldinbroker)
-- Email: [support@quanttrade.com](mailto:support@quanttrade.com)
+- Trademark, branding, and watermark use is governed by [TRADEMARKS.md](TRADEMARKS.md). Apache 2.0 does not grant trademark rights.
 
 ## Legal notice and compliance
 
@@ -585,74 +528,3 @@ at the operator's own risk. To the extent permitted by law, project maintainers
 and contributors disclaim liability for trading losses, data loss, service
 interruption, third-party failures, security incidents, or regulatory consequences
 arising from use or misuse of the software.
-
-## Community and support
-
-<p>
-  <a href="https://t.me/quanttrade"><img src="docs/badges/telegram-group.svg" alt="Telegram"></a>
-  <a href="https://discord.com/invite/tyx5B6TChr"><img src="https://img.shields.io/badge/Discord-Server-5865F2?style=for-the-badge&logo=discord" alt="Discord"></a>
-  <a href="https://youtube.com/@quanttrade"><img src="https://img.shields.io/badge/YouTube-Channel-FF0000?style=for-the-badge&logo=youtube" alt="YouTube"></a>
-  <a href="https://x.com/QuantTrade_EN"><img src="https://img.shields.io/badge/X-Follow-000000?style=for-the-badge&logo=x" alt="X"></a>
-</p>
-
-- [Website](https://www.quanttrade.com)
-- [Contributing guide](CONTRIBUTING.md)
-- [Contributors](CONTRIBUTORS.md)
-- [Report bugs or request features](https://github.com/OpenByteInc/QuantTrade/issues)
-- Email: [support@quanttrade.com](mailto:support@quanttrade.com)
-
-## Sponsors
-
-We sincerely thank the following sponsor for supporting QuantTrade's continued
-development and open-source community:
-
-- [AtlasCloud](https://www.atlascloud.ai/)
-
-## Support the project
-
-If QuantTrade is useful to you, a GitHub star, contribution, or donation helps
-fund ongoing development and infrastructure.
-
-Crypto donation address:
-
-```text
-0x96fa4962181bea077f8c7240efe46afbe73641a7
-```
-
-Crypto transfers are irreversible. Confirm the address and intended network with
-the project maintainers before sending funds.
-
-## Acknowledgements
-
-QuantTrade stands on top of a strong open-source ecosystem. Special thanks to
-the maintainers and contributors of projects including:
-
-- [Flask](https://flask.palletsprojects.com/)
-- [Gunicorn](https://gunicorn.org/)
-- [Celery](https://docs.celeryq.dev/)
-- [PostgreSQL](https://www.postgresql.org/)
-- [Redis](https://redis.io/)
-- [Pandas](https://pandas.pydata.org/)
-- [NumPy](https://numpy.org/)
-- [CCXT](https://github.com/ccxt/ccxt)
-- [yfinance](https://github.com/ranaroussi/yfinance)
-- [AkShare](https://github.com/akfamily/akshare)
-- [Vue.js](https://vuejs.org/)
-- [Ant Design Vue](https://antdv.com/)
-- [KLineCharts](https://github.com/klinecharts/KLineChart)
-- [ECharts](https://echarts.apache.org/)
-- [Capacitor](https://capacitorjs.com/)
-- [bip-utils](https://github.com/ebellocchia/bip_utils)
-- [Prometheus](https://prometheus.io/)
-- [Grafana](https://grafana.com/)
-
-## P.S. — A note on the name
-
-**QuantTrade** is a small tribute to
-**[Erwin Schrödinger](https://en.wikipedia.org/wiki/Erwin_Schr%C3%B6dinger)** —
-the “-dinger” in our name is the tail of “Schrödinger”. The cat in the box was a
-thought experiment; every un-fired strategy is its own little version of it —
-simultaneously winning and losing until the order actually fills. Backtests open
-the box. Live trading collapses the wavefunction. Trade carefully.
-
-<p align="center"><sub>If QuantTrade is useful to you, a GitHub star helps the project a lot.</sub></p>
